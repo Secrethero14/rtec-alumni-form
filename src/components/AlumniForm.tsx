@@ -581,9 +581,9 @@ export default function AlumniForm({
 
   const stepperItems = [
     { num: 1, label: "পরিচয়", done: s1Complete },
-    { num: 2, label: "ক্যারিয়ার", done: s2Complete },
-    { num: 3, label: "গাইডলাইন ও রিভিউ", done: s3Complete },
-    { num: 4, label: "যোগাযোগ ও সাবমিট", done: s4Complete },
+    { num: 2, label: "কর্মস্থল", done: s2Complete },
+    { num: 3, label: "অভিজ্ঞতা", done: s3Complete },
+    { num: 4, label: "সাবমিট", done: s4Complete },
   ];
 
   return (
@@ -600,7 +600,7 @@ export default function AlumniForm({
       </header>
 
       {/* Main Content */}
-      <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6">
+      <div className="max-w-3xl mx-auto px-4 pt-5 sm:pt-6">
         <div className="mb-5">
           <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">
             {mode === "edit"
@@ -673,15 +673,58 @@ export default function AlumniForm({
           </div>
         )}
 
-        {/* Form with Side Vertical Stepper */}
-        <form onSubmit={handleSubmit} noValidate className="space-y-0">
+        {/* Mobile Horizontal Stepper (keeps cards 100% full-width with equal edges on phones) */}
+        <div className="sm:hidden mb-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-3">
+          <div className="flex items-center justify-between">
+            {stepperItems.map((item, idx) => (
+              <React.Fragment key={item.num}>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(idx)}
+                  className="flex flex-col items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-colors ${
+                      item.done
+                        ? "bg-emerald-600 border-emerald-600 text-white"
+                        : activeSection === item.num
+                        ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300"
+                        : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
+                    }`}
+                  >
+                    {item.done ? (
+                      <Check className="w-4 h-4 stroke-[2.75]" />
+                    ) : (
+                      toBanglaDigits(item.num)
+                    )}
+                  </span>
+                  <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-400">
+                    {item.label}
+                  </span>
+                </button>
+                {idx < stepperItems.length - 1 && (
+                  <div
+                    className={`h-[2px] flex-1 mx-1.5 mb-4 rounded-full transition-colors ${
+                      item.done
+                        ? "bg-emerald-500"
+                        : "bg-slate-200 dark:bg-slate-800"
+                    }`}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
+        {/* Form with Side Vertical Stepper on Desktop & Full-Width Cards on Mobile */}
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-0">
           {/* SECTION 1: IDENTITY */}
           <div
             ref={sectionRefs[0]}
             onFocus={() => setActiveSection(1)}
-            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-24"
+            className="grid grid-cols-1 sm:grid-cols-[44px_1fr] sm:gap-4 scroll-mt-24"
           >
-            <div className="flex flex-col items-center">
+            <div className="hidden sm:flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(0)}
@@ -709,7 +752,7 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 min-w-0">
+            <div className="sm:pb-5 min-w-0">
               <div
                 className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 1
@@ -912,9 +955,9 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[1]}
             onFocus={() => setActiveSection(2)}
-            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-24"
+            className="grid grid-cols-1 sm:grid-cols-[44px_1fr] sm:gap-4 scroll-mt-24"
           >
-            <div className="flex flex-col items-center">
+            <div className="hidden sm:flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(1)}
@@ -942,7 +985,7 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 min-w-0">
+            <div className="sm:pb-5 min-w-0">
               <div
                 className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 2
@@ -1140,9 +1183,9 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[2]}
             onFocus={() => setActiveSection(3)}
-            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-24"
+            className="grid grid-cols-1 sm:grid-cols-[44px_1fr] sm:gap-4 scroll-mt-24"
           >
-            <div className="flex flex-col items-center">
+            <div className="hidden sm:flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(2)}
@@ -1170,7 +1213,7 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 min-w-0">
+            <div className="sm:pb-5 min-w-0">
               <div
                 className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 3
@@ -1309,9 +1352,9 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[3]}
             onFocus={() => setActiveSection(4)}
-            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-24"
+            className="grid grid-cols-1 sm:grid-cols-[44px_1fr] sm:gap-4 scroll-mt-24"
           >
-            <div className="flex flex-col items-center">
+            <div className="hidden sm:flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(3)}
