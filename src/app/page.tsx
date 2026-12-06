@@ -111,17 +111,15 @@ export default function HomePage() {
           <Lock className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             <strong className="font-semibold text-slate-900 dark:text-slate-100">
-              আপনার ডাটা সম্পূর্ণ সুরক্ষিত থাকবে।
+              আপনার দেওয়া ডাটা সম্পূর্ণ সুরক্ষিত থাকবে
             </strong>{" "}
+            এবং{" "}
             <span className="font-semibold text-teal-900 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/70 px-1.5 py-0.5 rounded">
-              ফোন নম্বর, গাইডলাইন বা অন্যান্য তথ্য আরটেকের (RTEC) রেজিস্টার্ড
-              ক্যাম্পাস শিক্ষার্থী ছাড়া অন্য কেউ দেখতে পারবে না।
+              শুধুমাত্র আরটেকের (RTEC) স্টুডেন্ট ও অ্যালামনাইরাই আপনার তথ্য
+              দেখতে পারবে।
             </span>{" "}
-            সাধারণ পাবলিক ভিজিটররা শুধু আপনার{" "}
-            <strong className="font-semibold text-slate-900 dark:text-slate-100">
-              নাম ও বর্তমান পজিশনের ডেজিগনেশন
-            </strong>{" "}
-            দেখতে পারবেন।
+            ফোন নম্বর সহ সবকিছুই কেবল ক্যাম্পাসের স্টুডেন্ট ও অ্যালামনাইদের
+            জন্য থাকবে।
           </p>
         </div>
       </main>
