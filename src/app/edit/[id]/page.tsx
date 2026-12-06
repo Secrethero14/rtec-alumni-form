@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { AlertCircle } from "lucide-react";
+import AlumniForm from "@/components/AlumniForm";
+import { getBatchById } from "@/lib/batches";
+import { getSubmissionById } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
+
+export default async function EditSubmissionPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ token?: string; admin?: string }>;
+}) {
+  const { id } = await params;
+  const { token } = await searchParams;
+
+  const record = await getSubmissionById(id);
+
+  if (!record || !token || token !== record.editToken) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-16">
+        <div className="bg-white rounded-3xl border border-rose-200 p-6 sm:p-8 text-center shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+            <AlertCircle className="w-6 h-6" />
+          </div>
+          <h1 className="text-xl font-bold text-slate-900 mb-2">
+            এডিট লিংকটি সঠিক নয় বা মেয়াদ শেষ
+          </h1>
+          <p className="text-sm text-slate-600 mb-6">
+            তথ্য এডিট করার জন্য ফর্ম সাবমিটের পর পাওয়া সঠিক গোপন লিংকটি
+            প্রয়োজন।
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition"
+          >
+            হোম পেজে ফিরুন
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const batch = getBatchById(record.batchId) || {
+    batchId: record.batchId,
+    label: `ব্যাচ ${record.batchId}`,
+    shortLabel: `ব্যাচ ${record.batchId}`,
+    departments: [record.department],
+    students: [
+      {
+        id: record.studentId,
+        roll: record.roll,
+        name: record.name,
+        department: record.department,
+      },
+    ],
+  };
+
+  return (
+    <AlumniForm
+      batch={batch}
+      mode="edit"
+      initialRecord={record}
+      editToken={token}
+    />
+  );
+}

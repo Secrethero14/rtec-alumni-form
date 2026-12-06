@@ -1,0 +1,2612 @@
+{
+  "isDemoData": false,
+  "batches": [
+    {
+      "batchId": "1",
+      "label": "১ম ব্যাচ (২০১৮-১৯)",
+      "shortLabel": "১ম ব্যাচ (2018-19)",
+      "session": "2018-2019",
+      "departments": [
+        "Yarn Engineering",
+        "Fabric Engineering",
+        "Wet Process Engineering",
+        "Apparel Engineering"
+      ],
+      "students": [
+        {
+          "id": "R201911001",
+          "roll": "1",
+          "name": "MOHAMMED SAQLINE HOSSAIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911002",
+          "roll": "2",
+          "name": "AL-WADUD",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911003",
+          "roll": "3",
+          "name": "MD. TAJUL ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911004",
+          "roll": "4",
+          "name": "ARIFUL ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911005",
+          "roll": "5",
+          "name": "MST. TORONY ISLAM RIA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911006",
+          "roll": "6",
+          "name": "ANTU CHANDRA DAS",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911007",
+          "roll": "7",
+          "name": "MOHAMMED SANAULLAH NAHIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911008",
+          "roll": "8",
+          "name": "A.J.M KAMRUZZAMAN SHAKEY",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911010",
+          "roll": "9",
+          "name": "SADIA RAHMAN SORNA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911011",
+          "roll": "10",
+          "name": "MD. ATIQUR RAHMAN RONY",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911012",
+          "roll": "11",
+          "name": "MD. MOZAMMEL HOSSAIN EMON",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911015",
+          "roll": "12",
+          "name": "M ASHIBUR RAHMAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911016",
+          "roll": "13",
+          "name": "AL AMIN AKAS",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911018",
+          "roll": "14",
+          "name": "RAUFIR AHAMED",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911019",
+          "roll": "15",
+          "name": "MD. ZUBAYER ALI",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911020",
+          "roll": "16",
+          "name": "MAHAFUZ ISLAM RAHAT",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911023",
+          "roll": "17",
+          "name": "MD SHADMAN SHAKIL",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911024",
+          "roll": "18",
+          "name": "MD. RAKIBUL ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911025",
+          "roll": "19",
+          "name": "MD. ABDUL BASED",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911026",
+          "roll": "20",
+          "name": "MD. SHAKAYET HOSSAIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911027",
+          "roll": "21",
+          "name": "REHENA PARVIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911029",
+          "roll": "22",
+          "name": "MD. YEASIR ARAFAT",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911009",
+          "roll": "23",
+          "name": "MOHAMMAD KAMRUL HASAN SAKIB",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911017",
+          "roll": "24",
+          "name": "MD. JULFI RAYHAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201911028",
+          "roll": "25",
+          "name": "MD. ASADUJJAMAN NUR",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912002",
+          "roll": "1",
+          "name": "RUNA AKTER",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912003",
+          "roll": "2",
+          "name": "MD. MAHMUDUL ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912004",
+          "roll": "3",
+          "name": "AHASANUL HAQUE",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912005",
+          "roll": "4",
+          "name": "SAQIF MONEM SUPTHA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912006",
+          "roll": "5",
+          "name": "SHARIFUL ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912007",
+          "roll": "6",
+          "name": "MD. SABBIR ALAM SHUVO",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912008",
+          "roll": "7",
+          "name": "MOST. SHARMIN MAKTUM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912010",
+          "roll": "8",
+          "name": "TANVIR AHMED",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912012",
+          "roll": "9",
+          "name": "RADIA TABASSUM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912013",
+          "roll": "10",
+          "name": "SHARMIN AKTER",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912015",
+          "roll": "11",
+          "name": "FAZLAY MOMEN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912016",
+          "roll": "12",
+          "name": "ABDUL RAUFU HOSSAIN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912019",
+          "roll": "13",
+          "name": "REBEKA SULTANA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912020",
+          "roll": "14",
+          "name": "SABNAM MAMTAZ EVA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912021",
+          "roll": "15",
+          "name": "AKIKUR RAHMAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912023",
+          "roll": "16",
+          "name": "MOST. NAFISA JAHAN SIFA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912025",
+          "roll": "17",
+          "name": "NAZMUL HUDA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912026",
+          "roll": "18",
+          "name": "MD. MONIR HOSSAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912027",
+          "roll": "19",
+          "name": "SHANOAL ASRAFI RAHAD",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912028",
+          "roll": "20",
+          "name": "MD. MEHEDI HASAN REFAT",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912029",
+          "roll": "21",
+          "name": "ZAKIA SULTANA KAKOLI",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912014",
+          "roll": "22",
+          "name": "MD. HUMAUN KABIR",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912017",
+          "roll": "23",
+          "name": "UJJAL CHANDRA ROY",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912018",
+          "roll": "24",
+          "name": "MD. MOSTAFIZUR RAHMAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912022",
+          "roll": "25",
+          "name": "MD. MAHAFUZUR RAHAMAN RAJON",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201912024",
+          "roll": "26",
+          "name": "M. A. ROSHID",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913001",
+          "roll": "1",
+          "name": "MD. ABDULLAH AL MARZAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913002",
+          "roll": "2",
+          "name": "SYED ABDUL KAYOUM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913003",
+          "roll": "3",
+          "name": "MD. KORBAN ALI",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913004",
+          "roll": "4",
+          "name": "MD. BADRUDDOZA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913005",
+          "roll": "5",
+          "name": "MD. AL-AMIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913006",
+          "roll": "6",
+          "name": "MD. RASHEDUL HAQUE",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913007",
+          "roll": "7",
+          "name": "MD. RAKIBUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913008",
+          "roll": "8",
+          "name": "SADON CHANDRA ROY",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913009",
+          "roll": "9",
+          "name": "SANJOY KUMER",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913010",
+          "roll": "10",
+          "name": "MD. SHAHABUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913011",
+          "roll": "11",
+          "name": "ABDUR RAHMAN ZIHAD",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913012",
+          "roll": "12",
+          "name": "MOST. AFSANA AFRIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913013",
+          "roll": "13",
+          "name": "FORID MIA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913014",
+          "roll": "14",
+          "name": "MD. HASHEBUZZAMAN TOKDER",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913015",
+          "roll": "15",
+          "name": "AZAD HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913016",
+          "roll": "16",
+          "name": "MD. SALMAN FARSHI",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913017",
+          "roll": "17",
+          "name": "MD. RAZAUL KARIM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913018",
+          "roll": "18",
+          "name": "MD. EMRAN HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913019",
+          "roll": "19",
+          "name": "MD. MIZANUR RAHMAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913020",
+          "roll": "20",
+          "name": "MOHAMMAD FAISAL",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913021",
+          "roll": "21",
+          "name": "MD. ALAMIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913022",
+          "roll": "22",
+          "name": "BADIUZZAMAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913023",
+          "roll": "23",
+          "name": "AANKHI PAUL",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913025",
+          "roll": "24",
+          "name": "MOAHAMMAD RIPON UDDIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913026",
+          "roll": "25",
+          "name": "MD. RAKIB HOSSIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913027",
+          "roll": "26",
+          "name": "MD. NAHID HASAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913028",
+          "roll": "27",
+          "name": "KHALID NUR ISLAM JEDAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913029",
+          "roll": "28",
+          "name": "MD. MARUF AHMMED",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913030",
+          "roll": "29",
+          "name": "ZOHIR AHMED RIDOY",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201913031",
+          "roll": "30",
+          "name": "IMRAN KHAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914001",
+          "roll": "1",
+          "name": "MOLLIKA RANI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914002",
+          "roll": "2",
+          "name": "MD. TASNIMUL HASAN EBON",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914003",
+          "roll": "3",
+          "name": "MARFUA SULTANA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914004",
+          "roll": "4",
+          "name": "MOST. SHAHIDA AKTER NUPUR",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914005",
+          "roll": "5",
+          "name": "ABU NAIM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914006",
+          "roll": "6",
+          "name": "MST. ESRAT JAHAN RANI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914007",
+          "roll": "7",
+          "name": "MAHEZABIN TABASSUM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914008",
+          "roll": "8",
+          "name": "SWAGATO KUMAR DATTA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914009",
+          "roll": "9",
+          "name": "MD. SOZIB HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914010",
+          "roll": "10",
+          "name": "MD. YEASIR ARAFAT HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914011",
+          "roll": "11",
+          "name": "SALMAN BHUYAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914012",
+          "roll": "12",
+          "name": "MD. SADAT HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914015",
+          "roll": "13",
+          "name": "YAMIN HAMID MAFIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914017",
+          "roll": "14",
+          "name": "ARIFUL ISLAM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914018",
+          "roll": "15",
+          "name": "ANWAR HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914019",
+          "roll": "16",
+          "name": "RAWSHAN TABASSUM DARISH",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914020",
+          "roll": "17",
+          "name": "MD. LIMON ISLAM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914021",
+          "roll": "18",
+          "name": "MD. RAIHAN AHMMED RONJU",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914022",
+          "roll": "19",
+          "name": "MD. SOJIBUR RAHMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914023",
+          "roll": "20",
+          "name": "MD. MOMINUL HASSAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914024",
+          "roll": "21",
+          "name": "MD. ROBIUL ISLAM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914025",
+          "roll": "22",
+          "name": "JOYA BOSE",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914026",
+          "roll": "23",
+          "name": "BORHAN UDDIN CHOWDHURY",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914027",
+          "roll": "24",
+          "name": "AZIZUL HAQUE ANIK",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914028",
+          "roll": "25",
+          "name": "MOST. JANNATUL FERDOUS",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914029",
+          "roll": "26",
+          "name": "SHAHARIAR TALUKDER",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914030",
+          "roll": "27",
+          "name": "AKASH CHANDRA DAS",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        },
+        {
+          "id": "R201914013",
+          "roll": "28",
+          "name": "MD. MEHEDI HASAN SOJIB",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2018-2019"
+        }
+      ]
+    },
+    {
+      "batchId": "2",
+      "label": "২য় ব্যাচ (২০১৯-২০)",
+      "shortLabel": "২য় ব্যাচ (2019-20)",
+      "session": "2019-2020",
+      "departments": [
+        "Yarn Engineering",
+        "Fabric Engineering",
+        "Wet Process Engineering",
+        "Apparel Engineering"
+      ],
+      "students": [
+        {
+          "id": "R202011002",
+          "roll": "1",
+          "name": "ALIA YASMIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011004",
+          "roll": "2",
+          "name": "MD. MOSTAFIZUR RAHMANM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011005",
+          "roll": "3",
+          "name": "MST. FARZANA AKTER",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011006",
+          "roll": "4",
+          "name": "MUCKNATIS UL ARIFEN KABBIR",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011007",
+          "roll": "5",
+          "name": "MD. RAKIBUL HASAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011009",
+          "roll": "6",
+          "name": "HABIBUR NABI ARAFAT",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011010",
+          "roll": "7",
+          "name": "LARISA AHMED OISHI",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011011",
+          "roll": "8",
+          "name": "ATOSHI BOSU",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011012",
+          "roll": "9",
+          "name": "REYAD RASHA AHMED",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011013",
+          "roll": "10",
+          "name": "MST. KHADIZATUL KOBRA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011014",
+          "roll": "11",
+          "name": "MEHEDY HASAN SHANTO",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011015",
+          "roll": "12",
+          "name": "MD. SHOHAG HOSSAIN ADOR",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011016",
+          "roll": "13",
+          "name": "MD. MAMUN OR RASHID",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011017",
+          "roll": "14",
+          "name": "MD. EMRAN HOSSAIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011018",
+          "roll": "15",
+          "name": "MD. ASADUZZAMAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011019",
+          "roll": "16",
+          "name": "MD. SUMON ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011020",
+          "roll": "17",
+          "name": "MD. RAKIBUZZAMAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011022",
+          "roll": "18",
+          "name": "MONIRA MOULA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011023",
+          "roll": "19",
+          "name": "SUMAIYA MIR",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011024",
+          "roll": "20",
+          "name": "MST. SADIA NAZNIN RIA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011025",
+          "roll": "21",
+          "name": "MD. FARHAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011026",
+          "roll": "22",
+          "name": "JAHEDUL ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011027",
+          "roll": "23",
+          "name": "AKTARUJJAMAN ROBIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011028",
+          "roll": "24",
+          "name": "BAZLUL KARIM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011029",
+          "roll": "25",
+          "name": "MD. TASNIMUL HASSAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202011030",
+          "roll": "26",
+          "name": "MD. REJOYAN HOQUE",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201911013",
+          "roll": "27",
+          "name": "ABDULLAH SAMIN BIN BASHIR",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201911014",
+          "roll": "28",
+          "name": "ROBIN ACHARJEE",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201911022",
+          "roll": "29",
+          "name": "MD. RABIUL ISLAM RABI",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012001",
+          "roll": "1",
+          "name": "AHNAF HOSSAIN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012002",
+          "roll": "2",
+          "name": "MD. ABU SHAID",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012004",
+          "roll": "3",
+          "name": "MOHAMMAD ALI SHAKIL",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012005",
+          "roll": "4",
+          "name": "SANTO LAL PAUL",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012009",
+          "roll": "5",
+          "name": "MD. ABDULLAH AL HOSSAIN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012010",
+          "roll": "6",
+          "name": "MD. NAFIUL ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012011",
+          "roll": "7",
+          "name": "BHUBAN KANTI DEY",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012012",
+          "roll": "8",
+          "name": "SOMIYA SULTANA JANNAT",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012013",
+          "roll": "9",
+          "name": "MAHMUD AL HASAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012014",
+          "roll": "10",
+          "name": "MST. FARIA JARIN OMEY",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012015",
+          "roll": "11",
+          "name": "SHAHRIAR IBNE MAHMUD",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012016",
+          "roll": "12",
+          "name": "MD. AMIR ALI",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012017",
+          "roll": "13",
+          "name": "MD. MEEM OBAIDULLA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012018",
+          "roll": "14",
+          "name": "MD. AHAMMAD ULLAH",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012019",
+          "roll": "15",
+          "name": "MD. MAHIN SADIK AYON",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012020",
+          "roll": "16",
+          "name": "AKANTA KUNDU",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012021",
+          "roll": "17",
+          "name": "MAHIYA AKTER SHORNA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012022",
+          "roll": "18",
+          "name": "MARUF HASAN SHIHAB",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012023",
+          "roll": "19",
+          "name": "MD. NAHID HASAN NIMU",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012024",
+          "roll": "20",
+          "name": "MD. ABU IBNASINA RABBY",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012025",
+          "roll": "21",
+          "name": "MD. TAKVIR ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012026",
+          "roll": "22",
+          "name": "MD. ISHTIAK AHAMMED",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012027",
+          "roll": "23",
+          "name": "MD. MILON MIA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012028",
+          "roll": "24",
+          "name": "SHOWDIA ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012029",
+          "roll": "25",
+          "name": "ABDUL ROKIB",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012030",
+          "roll": "26",
+          "name": "SADIA TASNIM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201912030",
+          "roll": "27",
+          "name": "BIPLOB ALI",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012003",
+          "roll": "28",
+          "name": "MEHEDI HASAN PAVEL",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202012006",
+          "roll": "29",
+          "name": "MD. ISTIAQUE HOSSAIN ULLASH",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013001",
+          "roll": "1",
+          "name": "MD. NAHID HASAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013002",
+          "roll": "2",
+          "name": "FAISAL HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013003",
+          "roll": "3",
+          "name": "MD. MEHEDI HASAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013004",
+          "roll": "4",
+          "name": "MST. AFSANA AKTER URME",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013005",
+          "roll": "5",
+          "name": "MOBAROK HOSSAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013006",
+          "roll": "6",
+          "name": "MD. BENJIR ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013007",
+          "roll": "7",
+          "name": "MD. SHAHANUR ALAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013009",
+          "roll": "8",
+          "name": "MD. FARHAD HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013012",
+          "roll": "9",
+          "name": "MD. RAUFUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013013",
+          "roll": "10",
+          "name": "MD. AREFIN HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013014",
+          "roll": "11",
+          "name": "MD. SAMIUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013015",
+          "roll": "12",
+          "name": "MD. KAWSAR AZAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013016",
+          "roll": "13",
+          "name": "MD. MOJAHADUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013017",
+          "roll": "14",
+          "name": "MD. SONET MIA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013018",
+          "roll": "15",
+          "name": "MD. RONY PRAMANIK",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013021",
+          "roll": "16",
+          "name": "MD. YASIN ARAFAT HIMEL",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013022",
+          "roll": "17",
+          "name": "MD. NAZMUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013023",
+          "roll": "18",
+          "name": "MD. EMRAN HOSSAIN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013024",
+          "roll": "19",
+          "name": "MD. KASHEM SHAIKH",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013025",
+          "roll": "20",
+          "name": "JANNATUL FERDAUS",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013026",
+          "roll": "21",
+          "name": "MD. FAYSAL MIA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013028",
+          "roll": "22",
+          "name": "MD. MARUF HASAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013029",
+          "roll": "23",
+          "name": "SHUVO ROY",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013030",
+          "roll": "24",
+          "name": "MD. RONY ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013031",
+          "roll": "25",
+          "name": "MD. MINHAZUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201913024",
+          "roll": "26",
+          "name": "MD. ARIF ANJUM TOHAMI",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202013019",
+          "roll": "27",
+          "name": "MD. HASAN ALI SARKAR MOON",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014002",
+          "roll": "1",
+          "name": "JANNATUZ FARIA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014004",
+          "roll": "2",
+          "name": "SHAH MD. REAJUL ZANNAT ANIK",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014005",
+          "roll": "3",
+          "name": "MD. AL MAMUN SHIPU",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014006",
+          "roll": "4",
+          "name": "KAOWSAR MIAH",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014007",
+          "roll": "5",
+          "name": "MD. SOZOL ALI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014008",
+          "roll": "6",
+          "name": "SHEIKH MD. ABU SHAD RAHMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014009",
+          "roll": "7",
+          "name": "NUR JAHAN RIMA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014010",
+          "roll": "8",
+          "name": "MD. ARAFAT ZAHAN TONMOY",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014011",
+          "roll": "9",
+          "name": "MD. NAHID HASAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014012",
+          "roll": "10",
+          "name": "SHANTA DAS PUJA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014013",
+          "roll": "11",
+          "name": "FERDOUSI AKTER",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014015",
+          "roll": "12",
+          "name": "SHAHAT HASAN SAJIB",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014016",
+          "roll": "13",
+          "name": "SOURAV KARMOKAR",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014017",
+          "roll": "14",
+          "name": "SIFAT HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014018",
+          "roll": "15",
+          "name": "ARPITA SAHA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014019",
+          "roll": "16",
+          "name": "ISRAT JAHAN TULI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014020",
+          "roll": "17",
+          "name": "APURBA MONDOL",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014021",
+          "roll": "18",
+          "name": "SYADA NAJMEE AHMED",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014022",
+          "roll": "19",
+          "name": "MD. ISMAIL HOSSAIN ARNOB",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014023",
+          "roll": "20",
+          "name": "ANIKA IBNAT",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014025",
+          "roll": "21",
+          "name": "MIZANUR RAHMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014026",
+          "roll": "22",
+          "name": "MD.ASIKUR RAHMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014027",
+          "roll": "23",
+          "name": "JANNATUL FERDOUS",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014028",
+          "roll": "24",
+          "name": "MST. HUMAWARA PARVIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014029",
+          "roll": "25",
+          "name": "MD. ARAFAT KHAN PRITOM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014030",
+          "roll": "26",
+          "name": "JEBA YASMIN BORSHA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R202014031",
+          "roll": "27",
+          "name": "TAHMINA AKTER",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        },
+        {
+          "id": "R201914016",
+          "roll": "28",
+          "name": "MD. FOYSAL MORSHED KHAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2019-2020"
+        }
+      ]
+    },
+    {
+      "batchId": "3",
+      "label": "৩য় ব্যাচ (২০২০-২১)",
+      "shortLabel": "৩য় ব্যাচ (2020-21)",
+      "session": "2020-2021",
+      "departments": [
+        "Yarn Engineering",
+        "Fabric Engineering",
+        "Wet Process Engineering",
+        "Apparel Engineering"
+      ],
+      "students": [
+        {
+          "id": "R202111001",
+          "roll": "1",
+          "name": "MD. BULBUL AHAMMAD",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111002",
+          "roll": "2",
+          "name": "SUITY RANI RAY",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111003",
+          "roll": "3",
+          "name": "MD. SHAH SUFIAN AKAND",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111004",
+          "roll": "4",
+          "name": "MOST. MAHABUBA KHATUN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111005",
+          "roll": "5",
+          "name": "NOOR MOHAMMAD MANIK",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111006",
+          "roll": "6",
+          "name": "MD. ASHADUZZAMAN CHOWDHURY",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111007",
+          "roll": "7",
+          "name": "RUHUL AMIN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111008",
+          "roll": "8",
+          "name": "MD. MAHMUDUL HASAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111009",
+          "roll": "9",
+          "name": "MD. AL-IMRAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111010",
+          "roll": "10",
+          "name": "MD. AZAD RAHMAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111011",
+          "roll": "11",
+          "name": "ASHFAK AHEMED",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111014",
+          "roll": "12",
+          "name": "KAWSAR ISLAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111015",
+          "roll": "13",
+          "name": "MD. SOHAN ALI",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111016",
+          "roll": "14",
+          "name": "MD. ABU ABDULLAH ARAFAT",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111017",
+          "roll": "15",
+          "name": "MASUD RANA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111018",
+          "roll": "16",
+          "name": "IFFA ARA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111019",
+          "roll": "17",
+          "name": "MD. REZWAN MIA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111021",
+          "roll": "18",
+          "name": "MOST. MAHAFUJA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111022",
+          "roll": "19",
+          "name": "FARUK MIA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111023",
+          "roll": "20",
+          "name": "ATIKUR RAHMAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111024",
+          "roll": "21",
+          "name": "FARAH ULFAT LUBNA",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111025",
+          "roll": "22",
+          "name": "ENAMUL HAQUE",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111026",
+          "roll": "23",
+          "name": "MD. SAFWAN SARKER SIAM",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202111020",
+          "roll": "24",
+          "name": "MD. SAIFULLAH OYON",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021",
+          "remarks": "Level-4 Term-II Examinee"
+        },
+        {
+          "id": "R202011001",
+          "roll": "25",
+          "name": "MD. RABIUL HASAN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021",
+          "remarks": "Readmitted from Session 2019-20"
+        },
+        {
+          "id": "R202011003",
+          "roll": "26",
+          "name": "ABDULLAH AL MAMUN",
+          "department": "Yarn Engineering",
+          "departmentBn": "ইয়ার্ন ইঞ্জিনিয়ারিং",
+          "session": "2020-2021",
+          "remarks": "Readmitted from Session 2019-20"
+        },
+        {
+          "id": "R202112001",
+          "roll": "1",
+          "name": "MD. MEHDI HASAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112002",
+          "roll": "2",
+          "name": "MD. SHAKIL ISLAM SOJIB",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112003",
+          "roll": "3",
+          "name": "MD. NAIMUR RAHMAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112004",
+          "roll": "4",
+          "name": "MD. KAMRUZZAMAN SARKER",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112005",
+          "roll": "5",
+          "name": "MD. FARHAD HOSSAIN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112006",
+          "roll": "6",
+          "name": "SAMIUL ISLAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112007",
+          "roll": "7",
+          "name": "JAFRINE AKTER",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112009",
+          "roll": "8",
+          "name": "MD. MEHEDI HASAN RUBEL",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112010",
+          "roll": "9",
+          "name": "MD. SAEM MIM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112011",
+          "roll": "10",
+          "name": "MD. BIJOY SARKER",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112012",
+          "roll": "11",
+          "name": "MD. MONIRUZZAMAN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112015",
+          "roll": "12",
+          "name": "MD. ISTEAK AHMMED",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112016",
+          "roll": "13",
+          "name": "MD. RIAD ALI",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112018",
+          "roll": "14",
+          "name": "SYED MD. SIAM",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112019",
+          "roll": "15",
+          "name": "S. M. ABID MAHMUD",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112021",
+          "roll": "16",
+          "name": "MD. SAZZAD HOSSAIN RASHED",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112022",
+          "roll": "17",
+          "name": "MD. JUWEL RANA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112023",
+          "roll": "18",
+          "name": "MD. HUMAYON KABIR",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112024",
+          "roll": "19",
+          "name": "LAILAK AHMED TONMOY",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112025",
+          "roll": "20",
+          "name": "URBOSHI ADHIKARY DISHA",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112026",
+          "roll": "21",
+          "name": "MD. SHAMEEM ISLAM SHAKIB",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112027",
+          "roll": "22",
+          "name": "IQBAL HOSSAIN",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202112028",
+          "roll": "23",
+          "name": "SAJID AHMED",
+          "department": "Fabric Engineering",
+          "departmentBn": "ফ্যাব্রিক ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113001",
+          "roll": "1",
+          "name": "NEEROB CHANDRA ROY",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113002",
+          "roll": "2",
+          "name": "MD. RASHEDUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113003",
+          "roll": "3",
+          "name": "MD. IMAM MUSA SHUVO",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113004",
+          "roll": "4",
+          "name": "MD. HASEN MIA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113005",
+          "roll": "5",
+          "name": "MD. SABBIR ALI",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113007",
+          "roll": "6",
+          "name": "MD. NASIM SHEAK",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113008",
+          "roll": "7",
+          "name": "MD. MURADUZZAMAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113009",
+          "roll": "8",
+          "name": "MST. ARABIAN ARA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113012",
+          "roll": "9",
+          "name": "MD. ENAMUL HAQUE",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113014",
+          "roll": "10",
+          "name": "MD. FOYSAL BABU",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113016",
+          "roll": "11",
+          "name": "MD. ISTIAQ AHMAD",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113017",
+          "roll": "12",
+          "name": "ALI JOHN TATTHYO",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113018",
+          "roll": "13",
+          "name": "MD. JANNATUL BAKI RAKIB",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113019",
+          "roll": "14",
+          "name": "PALASH CHANDRA ROY",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113020",
+          "roll": "15",
+          "name": "MD. JUWEL RANA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113022",
+          "roll": "16",
+          "name": "MD. LIAMULLAH PRAMANIK LISU",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113023",
+          "roll": "17",
+          "name": "MD. MAFMUD HASAN",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113025",
+          "roll": "18",
+          "name": "MD. IMJAMAM HAQUE",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113026",
+          "roll": "19",
+          "name": "MD. MAHFUDUL BADSHA",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113027",
+          "roll": "20",
+          "name": "MD. MAFEJUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113028",
+          "roll": "21",
+          "name": "MD. KAMRUZZAMAN KAZOL RIFAT",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113029",
+          "roll": "22",
+          "name": "MD. NURUN NOBI REYAD",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202113030",
+          "roll": "23",
+          "name": "MD. SHAJEDUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202013020",
+          "roll": "24",
+          "name": "MD. SHAJEDUL ISLAM",
+          "department": "Wet Process Engineering",
+          "departmentBn": "ওয়েট প্রসেস ইঞ্জিনিয়ারিং",
+          "session": "2020-2021",
+          "remarks": "Readmitted from Session 2019-20"
+        },
+        {
+          "id": "R202114001",
+          "roll": "1",
+          "name": "SADIA AFRIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114002",
+          "roll": "2",
+          "name": "JARIN TASNIM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114004",
+          "roll": "3",
+          "name": "MOST. SANJIDA KHATUN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114005",
+          "roll": "4",
+          "name": "MD. RASHED MIA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114006",
+          "roll": "5",
+          "name": "MD. ZUBAER JISAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114008",
+          "roll": "6",
+          "name": "MST. NUPUR AKTER",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114009",
+          "roll": "7",
+          "name": "MD. SHAHARIAR SHAKIB JAMIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114010",
+          "roll": "8",
+          "name": "MD. ATIKUZZAMAN MIA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114012",
+          "roll": "9",
+          "name": "ASIF AHMED SHAD",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114013",
+          "roll": "10",
+          "name": "MD. SOHEL RANA",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114014",
+          "roll": "11",
+          "name": "MD. SHEBLI NOMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114015",
+          "roll": "12",
+          "name": "MD. FARHAD ALAM AMIT",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114016",
+          "roll": "13",
+          "name": "MST. HELENA PERVIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114017",
+          "roll": "14",
+          "name": "MD. MAMINUL ISLAM",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114018",
+          "roll": "15",
+          "name": "MD. SAKIFUZZAMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114019",
+          "roll": "16",
+          "name": "FATIMA TUZ JOHORA ARNI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114020",
+          "roll": "17",
+          "name": "MST. SUMAIYA KHANOM DRISTY",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114021",
+          "roll": "18",
+          "name": "MD. AL-AMIN HOSSAIN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114022",
+          "roll": "19",
+          "name": "MD. RAHID AL-HASAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114023",
+          "roll": "20",
+          "name": "MD. TUWAN HOSSEN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114024",
+          "roll": "21",
+          "name": "KAMAL CHANDRA BARMAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114027",
+          "roll": "22",
+          "name": "KANIZ FATEMA TITHI",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114028",
+          "roll": "23",
+          "name": "SAAD MAHMUD KHAN",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202114029",
+          "roll": "24",
+          "name": "S. M. AHASAN HABIB",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021"
+        },
+        {
+          "id": "R202014001",
+          "roll": "25",
+          "name": "LABONI AKTER",
+          "department": "Apparel Engineering",
+          "departmentBn": "অ্যাপারেল ইঞ্জিনিয়ারিং",
+          "session": "2020-2021",
+          "remarks": "Readmitted from Session 2019-20"
+        }
+      ]
+    }
+  ]
+}
