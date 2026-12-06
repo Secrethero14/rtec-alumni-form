@@ -1,14 +1,16 @@
 /**
- * Google Apps Script for Live Google Sheet Sync
+ * Google Apps Script for Live Multi-Tab Google Sheet Sync
+ * Automatically maintains 4 tabs:
+ *  - All Submissions
+ *  - Batch 1 (2018-19)
+ *  - Batch 2 (2019-20)
+ *  - Batch 3 (2020-21)
  *
  * Setup:
- * 1. Create a new Google Sheet.
- * 2. Go to Extensions -> Apps Script.
- * 3. Paste this entire code and Save.
- * 4. Click Deploy -> New deployment -> Web app:
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 5. Copy the Web App URL and set it as GOOGLE_SHEET_WEBHOOK_URL in .env.local / Vercel.
+ * 1. Open Google Sheet -> Extensions -> Apps Script.
+ * 2. Paste this code and Save.
+ * 3. Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone).
+ * 4. Add Web App URL to Vercel Environment Variables as GOOGLE_SHEET_WEBHOOK_URL.
  */
 
 const HEADERS = [
@@ -34,11 +36,25 @@ const HEADERS = [
   "Updated_At",
 ];
 
-function ensureHeaders(sheet) {
+function getOrCreateSheet(ss, tabName) {
+  let sheet = ss.getSheetByName(tabName);
+  if (!sheet) {
+    sheet = ss.insertSheet(tabName);
+  }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+    sheet.setFrozenRows(1);
   }
+  return sheet;
+}
+
+function getBatchTabName(batchText) {
+  const low = String(batchText || "").toLowerCase();
+  if (low.includes("1st") || low === "1") return "Batch 1 (2018-19)";
+  if (low.includes("2nd") || low === "2") return "Batch 2 (2019-20)";
+  if (low.includes("3rd") || low === "3") return "Batch 3 (2020-21)";
+  return "Other Batches";
 }
 
 function recordToRow(r) {
@@ -78,18 +94,29 @@ function findRowById(sheet, id) {
   return -1;
 }
 
+function upsertInSheet(sheet, id, rowValues) {
+  const existingRow = findRowById(sheet, id);
+  if (existingRow > 0) {
+    sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([rowValues]);
+  } else {
+    sheet.appendRow(rowValues);
+  }
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheets()[0];
-    ensureHeaders(sheet);
+    const allSheet = getOrCreateSheet(ss, "All Submissions");
 
     if (data.action === "delete" && data.id) {
-      const rowIdx = findRowById(sheet, data.id);
-      if (rowIdx > 0) sheet.deleteRow(rowIdx);
+      const sheets = ss.getSheets();
+      for (const sh of sheets) {
+        const rowIdx = findRowById(sh, data.id);
+        if (rowIdx > 0) sh.deleteRow(rowIdx);
+      }
       return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
         ContentService.MimeType.JSON
       );
@@ -97,12 +124,10 @@ function doPost(e) {
 
     if (data.record) {
       const rowValues = recordToRow(data.record);
-      const existingRow = findRowById(sheet, data.record.id);
-      if (existingRow > 0) {
-        sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([rowValues]);
-      } else {
-        sheet.appendRow(rowValues);
-      }
+      const batchTab = getBatchTabName(data.record.batch);
+      const batchSheet = getOrCreateSheet(ss, batchTab);
+      upsertInSheet(allSheet, data.record.id, rowValues);
+      upsertInSheet(batchSheet, data.record.id, rowValues);
     }
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(

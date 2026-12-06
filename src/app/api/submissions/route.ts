@@ -4,6 +4,7 @@ import {
   getStorageMode,
   groupDuplicates,
   listSubmissions,
+  StorageNotConfiguredError,
 } from "@/lib/store";
 import { isSheetSyncEnabled, syncToGoogleSheet } from "@/lib/sheet-sync";
 import type {
@@ -95,6 +96,9 @@ export async function POST(req: NextRequest) {
     );
   } catch (err) {
     console.error("POST /api/submissions error:", err);
+    if (err instanceof StorageNotConfiguredError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
     return NextResponse.json(
       { error: "ফর্ম সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।" },
       { status: 500 }

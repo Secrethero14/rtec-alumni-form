@@ -62,11 +62,27 @@ async function getFirestoreDb(): Promise<Firestore | null> {
   return cachedFirestore;
 }
 
-export function getStorageMode(): "firebase" | "local" {
-  return getFirebaseCredentials() ? "firebase" : "local";
+export class StorageNotConfiguredError extends Error {
+  constructor() {
+    super(
+      "ডাটাবেজ (Firebase Firestore) এখনো সংযুক্ত করা হয়নি। অনুগ্রহ করে Vercel Environment Variables-এ FIREBASE_SERVICE_ACCOUNT_KEY বসিয়ে Redeploy করুন।"
+    );
+    this.name = "StorageNotConfiguredError";
+  }
+}
+
+function isVercelWithoutFirebase(): boolean {
+  return Boolean(process.env.VERCEL && !getFirebaseCredentials());
+}
+
+export function getStorageMode(): "firebase" | "local" | "unconfigured" {
+  if (getFirebaseCredentials()) return "firebase";
+  if (process.env.VERCEL) return "unconfigured";
+  return "local";
 }
 
 async function readLocalRecords(): Promise<SubmissionRecord[]> {
+  if (isVercelWithoutFirebase()) return [];
   try {
     const content = await fs.readFile(LOCAL_STORE_PATH, "utf-8");
     const parsed = JSON.parse(content);
@@ -77,6 +93,9 @@ async function readLocalRecords(): Promise<SubmissionRecord[]> {
 }
 
 async function writeLocalRecords(records: SubmissionRecord[]): Promise<void> {
+  if (isVercelWithoutFirebase()) {
+    throw new StorageNotConfiguredError();
+  }
   await fs.mkdir(path.dirname(LOCAL_STORE_PATH), { recursive: true });
   await fs.writeFile(LOCAL_STORE_PATH, JSON.stringify(records, null, 2), "utf-8");
 }

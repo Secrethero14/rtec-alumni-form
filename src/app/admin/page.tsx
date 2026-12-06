@@ -15,12 +15,15 @@ import {
   ShieldAlert,
   Trash2,
 } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import batchesPayload from "@/data/batches.json";
 import type { DuplicateGroup, SubmissionRecord } from "@/types/alumni";
 
 export default function AdminPage() {
   const [loading, setLoading] = useState(true);
-  const [storageMode, setStorageMode] = useState<"firebase" | "local">("local");
+  const [storageMode, setStorageMode] = useState<
+    "firebase" | "local" | "unconfigured"
+  >("local");
   const [sheetSyncEnabled, setSheetSyncEnabled] = useState(false);
   const [records, setRecords] = useState<SubmissionRecord[]>([]);
   const [duplicates, setDuplicates] = useState<DuplicateGroup[]>([]);
@@ -28,6 +31,7 @@ export default function AdminPage() {
 
   const [search, setSearch] = useState("");
   const [batchFilter, setBatchFilter] = useState("all");
+  const [deptFilter, setDeptFilter] = useState("all");
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const fetchAdminData = useCallback(async () => {
@@ -103,7 +107,28 @@ export default function AdminPage() {
     return `Batch ${batchId}`;
   };
 
-  const handleExportExcel = async () => {
+  const allDepartments = useMemo(() => {
+    const set = new Set<string>();
+    for (const b of batchesPayload.batches) {
+      for (const d of b.departments) set.add(d);
+    }
+    return Array.from(set);
+  }, []);
+
+  const filteredRecords = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return records.filter((r) => {
+      if (batchFilter !== "all" && r.batchId !== batchFilter) return false;
+      if (deptFilter !== "all" && r.department !== deptFilter) return false;
+      if (!q) return true;
+      return [r.name, r.studentId, r.department, r.currentCompany, r.phone]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [records, batchFilter, deptFilter, search]);
+
+  const exportExcelWorkbook = async (onlyFiltered: boolean) => {
     const XLSX = await import("xlsx");
     const mapRow = (r: SubmissionRecord) => ({
       Dept_SL: r.roll || "",
@@ -183,6 +208,17 @@ export default function AdminPage() {
       XLSX.utils.book_append_sheet(wb, ws, name);
     };
 
+    if (onlyFiltered) {
+      const sheetName =
+        batchFilter !== "all" ? `Batch ${batchFilter}` : "Filtered";
+      addSheet(sheetName, filteredRecords);
+      XLSX.writeFile(
+        wb,
+        `rtec-filtered-${batchFilter}-${new Date().toISOString().slice(0, 10)}.xlsx`
+      );
+      return;
+    }
+
     addSheet("All Submissions", records);
     addSheet(
       "Batch 1",
@@ -227,7 +263,7 @@ export default function AdminPage() {
     const escape = (val: string) =>
       `"${String(val || "").replace(/"/g, '""')}"`;
 
-    const rows = records.map((r) =>
+    const rows = filteredRecords.map((r) =>
       [
         r.roll || "",
         r.studentId,
@@ -264,18 +300,6 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   };
 
-  const filteredRecords = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return records.filter((r) => {
-      if (batchFilter !== "all" && r.batchId !== batchFilter) return false;
-      if (!q) return true;
-      return [r.name, r.studentId, r.department, r.currentCompany, r.phone]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
-    });
-  }, [records, batchFilter, search]);
-
   const uniqueStudentCount = useMemo(() => {
     return new Set(records.map((r) => `${r.batchId}::${r.studentId}`)).size;
   }, [records]);
@@ -286,105 +310,143 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <Link
-              href="/"
-              className="text-xs font-semibold text-teal-700 hover:underline"
-            >
-              ← হোম পেজ
-            </Link>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
-              ডাটা সংগ্রহ ম্যানেজার ও ডুপ্লিকেট যাচাই
-            </h1>
+      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <Link
+                href="/"
+                className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+              >
+                ← হোম পেজ
+              </Link>
+              <h1 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+                ডাটা সংগ্রহ ম্যানেজার ও ডুপ্লিকেট যাচাই
+              </h1>
+            </div>
+            <div className="lg:hidden">
+              <ThemeToggle />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${
                 storageMode === "firebase"
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-amber-50 border-amber-200 text-amber-800"
+                  ? "bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
+                  : storageMode === "unconfigured"
+                  ? "bg-rose-50 dark:bg-rose-950 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300"
+                  : "bg-amber-50 dark:bg-amber-950 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300"
               }`}
             >
               <Database className="w-3.5 h-3.5" />
               {storageMode === "firebase"
-                ? "Firebase Firestore সংযুক্ত"
-                : "Local Dev Storage (Firebase Env বাকি)"}
+                ? "Firebase সংযুক্ত"
+                : storageMode === "unconfigured"
+                ? "Firebase সেট করা বাকি"
+                : "Local Dev Storage"}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${
                 sheetSyncEnabled
-                  ? "bg-teal-50 border-teal-200 text-teal-800"
-                  : "bg-slate-50 border-slate-200 text-slate-600"
+                  ? "bg-teal-50 dark:bg-teal-950 border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300"
+                  : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               }`}
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               {sheetSyncEnabled
-                ? "Google Sheet লাইভ সিঙ্ক চালু"
+                ? "Google Sheet সিঙ্ক চালু"
                 : "Google Sheet সিঙ্ক ঐচ্ছিক"}
             </span>
             <button
               type="button"
               onClick={fetchAdminData}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               রিফ্রেশ
             </button>
             <button
               type="button"
-              onClick={handleExportExcel}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
+              onClick={() => exportExcelWorkbook(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
-              Excel (.xlsx) ডাউনলোড
+              সব ব্যাচ Excel (.xlsx)
             </button>
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              CSV ডাউনলোড
+              CSV
             </button>
+            <div className="hidden lg:block">
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
+        {storageMode === "unconfigured" && (
+          <div className="mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100 text-xs sm:text-sm flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold mb-1">
+                Vercel-এ Firebase Firestore এখনো কানেক্ট করা হয়নি
+              </p>
+              <p className="leading-relaxed">
+                এই কারণে ফর্ম সাবমিট করলে ডাটা সেভ করার জায়গা না পেয়ে এরর
+                দেখাচ্ছে। Firebase Console থেকে Service Account JSON নিয়ে Vercel
+                Settings → Environment Variables-এ{" "}
+                <code className="font-mono font-bold">
+                  FIREBASE_SERVICE_ACCOUNT_KEY
+                </code>{" "}
+                বসিয়ে Redeploy করলেই সব সেভ হবে।
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">মোট সাবমিশন</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              মোট সাবমিশন
+            </p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
               {records.length}
             </p>
           </div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">ইউনিক শিক্ষার্থী</p>
-            <p className="text-2xl font-bold text-teal-700 mt-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              ইউনিক শিক্ষার্থী
+            </p>
+            <p className="text-2xl font-bold text-teal-700 dark:text-teal-400 mt-1">
               {uniqueStudentCount}
             </p>
           </div>
           <div
             className={`rounded-2xl border p-4 ${
               duplicates.length > 0
-                ? "bg-amber-50 border-amber-200"
-                : "bg-white border-slate-200"
+                ? "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800"
+                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
             }`}
           >
-            <p className="text-xs text-amber-800 font-medium">
+            <p className="text-xs text-amber-800 dark:text-amber-300 font-medium">
               ডুপ্লিকেট আইডি গ্রুপ
             </p>
-            <p className="text-2xl font-bold text-amber-900 mt-1">
+            <p className="text-2xl font-bold text-amber-900 dark:text-amber-200 mt-1">
               {duplicates.length}
             </p>
           </div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">ব্যাচ ১ / ২ / ৩</p>
-            <p className="text-lg font-bold text-slate-900 mt-1.5">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              ব্যাচ ১ / ২ / ৩
+            </p>
+            <p className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1.5">
               {records.filter((r) => r.batchId === "1").length} /{" "}
               {records.filter((r) => r.batchId === "2").length} /{" "}
               {records.filter((r) => r.batchId === "3").length}
@@ -393,14 +455,14 @@ export default function AdminPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 mb-5">
+        <div className="flex flex-wrap gap-2 mb-5">
           <button
             type="button"
             onClick={() => setActiveTab("duplicates")}
             className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
               activeTab === "duplicates"
                 ? "bg-amber-600 text-white"
-                : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
@@ -412,7 +474,7 @@ export default function AdminPage() {
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "all"
                 ? "bg-teal-700 text-white"
-                : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
             }`}
           >
             সব এন্ট্রি ({records.length})
@@ -420,7 +482,7 @@ export default function AdminPage() {
         </div>
 
         {loading ? (
-          <div className="text-center py-12 text-sm text-slate-500">
+          <div className="text-center py-12 text-sm text-slate-500 dark:text-slate-400">
             ডেটা লোড হচ্ছে...
           </div>
         ) : (
@@ -428,12 +490,12 @@ export default function AdminPage() {
             {activeTab === "duplicates" && (
               <div className="space-y-5">
                 {duplicates.length === 0 ? (
-                  <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
-                    <p className="font-bold text-slate-900">
+                  <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" />
+                    <p className="font-bold text-slate-900 dark:text-slate-100">
                       কোনো ডুপ্লিকেট এন্ট্রি নেই!
                     </p>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                       কেউ একই আইডি দিয়ে একাধিকবার সাবমিট করলে এখানে পাশাপাশি
                       দেখা যাবে।
                     </p>
@@ -442,19 +504,19 @@ export default function AdminPage() {
                   duplicates.map((group) => (
                     <div
                       key={group.key}
-                      className="bg-white rounded-3xl border border-amber-300 p-5 shadow-xs"
+                      className="bg-white dark:bg-slate-900 rounded-3xl border border-amber-300 dark:border-amber-700 p-4 sm:p-5 shadow-xs"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-100">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-100 dark:border-amber-900/60">
                         <div className="flex items-center gap-2.5">
-                          <ShieldAlert className="w-5 h-5 text-amber-600" />
+                          <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
                           <div>
-                            <h3 className="font-bold text-slate-900">
+                            <h3 className="font-bold text-slate-900 dark:text-slate-100">
                               {group.name}{" "}
-                              <span className="text-xs font-mono text-slate-500">
+                              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                                 ({group.studentId})
                               </span>
                             </h3>
-                            <p className="text-xs text-slate-600">
+                            <p className="text-xs text-slate-600 dark:text-slate-300">
                               {batchLabel(group.batchId)} • {group.department} •{" "}
                               <strong>
                                 {group.records.length} বার সাবমিট হয়েছে
@@ -468,14 +530,14 @@ export default function AdminPage() {
                         {group.records.map((rec, idx) => (
                           <div
                             key={rec.id}
-                            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                            className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 p-4 flex flex-col justify-between gap-3"
                           >
-                            <div className="space-y-1.5 text-xs sm:text-sm">
-                              <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-800">
+                            <div className="space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold">
                                   এন্ট্রি #{idx + 1}
                                 </span>
-                                <span className="text-[11px] text-slate-500">
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                                   {new Date(rec.createdAt).toLocaleString(
                                     "bn-BD"
                                   )}
@@ -485,20 +547,20 @@ export default function AdminPage() {
                                 <strong>বর্তমান কর্মস্থল:</strong>{" "}
                                 {rec.currentCompany} ({rec.currentPosition})
                               </p>
-                              <p className="flex items-center gap-1.5">
-                                <Phone className="w-3.5 h-3.5 text-teal-700" />
+                              <p className="flex flex-wrap items-center gap-1.5">
+                                <Phone className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
                                 <a
                                   href={`tel:${rec.phone}`}
-                                  className="font-semibold text-teal-800 underline"
+                                  className="font-semibold text-teal-800 dark:text-teal-300 underline"
                                 >
                                   {rec.phone}
                                 </a>
-                                <span className="text-slate-500">
+                                <span className="text-slate-500 dark:text-slate-400">
                                   • ব্লাড: {rec.bloodGroup}
                                 </span>
                               </p>
                               {rec.previousCompanies.length > 0 && (
-                                <p className="text-xs text-slate-600">
+                                <p className="text-xs text-slate-600 dark:text-slate-300">
                                   <strong>পূর্বের কোম্পানি:</strong>{" "}
                                   {rec.previousCompanies
                                     .map((p) => p.company)
@@ -506,14 +568,14 @@ export default function AdminPage() {
                                 </p>
                               )}
                               {rec.guidelineForJuniors && (
-                                <p className="text-xs text-slate-600">
+                                <p className="text-xs text-slate-600 dark:text-slate-300">
                                   <strong>গাইডলাইন:</strong>{" "}
                                   {rec.guidelineForJuniors}
                                 </p>
                               )}
                             </div>
 
-                            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+                            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
                               <button
                                 type="button"
                                 disabled={busyId === rec.id}
@@ -526,7 +588,7 @@ export default function AdminPage() {
                               </button>
                               <Link
                                 href={`/edit/${rec.id}?token=${rec.editToken}`}
-                                className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 inline-flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
                               >
                                 <Edit3 className="w-3 h-3" />
                                 এডিট
@@ -535,7 +597,7 @@ export default function AdminPage() {
                                 type="button"
                                 disabled={busyId === rec.id}
                                 onClick={() => handleDeleteRecord(rec.id)}
-                                className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900 cursor-pointer"
                               >
                                 মুছুন
                               </button>
@@ -551,21 +613,21 @@ export default function AdminPage() {
 
             {activeTab === "all" && (
               <div>
-                <div className="bg-white rounded-2xl border border-slate-200 p-3.5 mb-4 flex flex-col sm:flex-row gap-3">
-                  <div className="relative flex-1">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="relative">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="text"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
-                      placeholder="নাম, আইডি, ফোন বা কোম্পানি দিয়ে খুঁজুন..."
-                      className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                      placeholder="নাম, আইডি, ফোন বা কোম্পানি..."
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-9 pr-3 py-2 text-base sm:text-sm focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                   <select
                     value={batchFilter}
                     onChange={(e) => setBatchFilter(e.target.value)}
-                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
                   >
                     <option value="all">সকল ব্যাচ</option>
                     {batchesPayload.batches.map((b) => (
@@ -574,10 +636,30 @@ export default function AdminPage() {
                       </option>
                     ))}
                   </select>
+                  <select
+                    value={deptFilter}
+                    onChange={(e) => setDeptFilter(e.target.value)}
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
+                  >
+                    <option value="all">সকল ডিপার্টমেন্ট</option>
+                    {allDepartments.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => exportExcelWorkbook(true)}
+                    className="px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-4 h-4" />
+                    ফিল্টারকৃত Excel (.xlsx)
+                  </button>
                 </div>
 
                 {filteredRecords.length === 0 ? (
-                  <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                  <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                     কোনো এন্ট্রি পাওয়া যায়নি।
                   </div>
                 ) : (
@@ -585,30 +667,30 @@ export default function AdminPage() {
                     {filteredRecords.map((rec) => (
                       <div
                         key={rec.id}
-                        className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
                       >
-                        <div className="space-y-1">
+                        <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold">
+                            <span className="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
                               {batchLabel(rec.batchId)}
                             </span>
-                            <span className="font-bold text-slate-900">
+                            <span className="font-bold text-slate-900 dark:text-slate-100">
                               {rec.name}
                             </span>
-                            <span className="text-xs font-mono text-slate-500">
+                            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                               {rec.studentId}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-600">
+                          <p className="text-xs text-slate-600 dark:text-slate-300">
                             {rec.department} •{" "}
                             <strong>{rec.currentCompany}</strong> (
                             {rec.currentPosition})
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
                             ফোন:{" "}
                             <a
                               href={`tel:${rec.phone}`}
-                              className="text-teal-700 font-semibold"
+                              className="text-teal-700 dark:text-teal-400 font-semibold"
                             >
                               {rec.phone}
                             </a>{" "}
@@ -619,7 +701,7 @@ export default function AdminPage() {
                         <div className="flex items-center gap-2 shrink-0">
                           <Link
                             href={`/edit/${rec.id}?token=${rec.editToken}`}
-                            className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             এডিট
@@ -628,7 +710,7 @@ export default function AdminPage() {
                             type="button"
                             disabled={busyId === rec.id}
                             onClick={() => handleDeleteRecord(rec.id)}
-                            className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 inline-flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             মুছুন

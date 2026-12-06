@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertCircle } from "lucide-react";
 import AlumniForm from "@/components/AlumniForm";
+import ThemeToggle from "@/components/ThemeToggle";
 import { getBatchById } from "@/lib/batches";
 import { getSubmissionById } from "@/lib/store";
 
@@ -20,15 +21,18 @@ export default async function EditSubmissionPage({
 
   if (!record || !token || token !== record.editToken) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-white rounded-3xl border border-rose-200 p-6 sm:p-8 text-center shadow-xs">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-lg mx-auto px-4 py-12">
+        <div className="flex justify-end mb-3">
+          <ThemeToggle />
+        </div>
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-800 p-6 sm:p-8 text-center shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900 mb-2">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             এডিট লিংকটি সঠিক নয় বা মেয়াদ শেষ
           </h1>
-          <p className="text-sm text-slate-600 mb-6">
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
             তথ্য এডিট করার জন্য ফর্ম সাবমিটের পর পাওয়া সঠিক গোপন লিংকটি
             প্রয়োজন।
           </p>
