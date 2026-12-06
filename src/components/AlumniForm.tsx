@@ -1305,6 +1305,9 @@ export default function AlumniForm({
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9+]*"
+                      autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="01XXXXXXXXX"
