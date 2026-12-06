@@ -61,11 +61,13 @@ export default async function EditSubmissionPage({
     ],
   };
 
+  const { editHistory: _hiddenHistory, ...safeRecord } = record;
+
   return (
     <AlumniForm
       batch={batch}
       mode="edit"
-      initialRecord={record}
+      initialRecord={safeRecord}
       editToken={token}
     />
   );
