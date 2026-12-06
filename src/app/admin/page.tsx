@@ -9,7 +9,6 @@ import {
   Download,
   Edit3,
   FileSpreadsheet,
-  Lock,
   Phone,
   RefreshCw,
   Search,
@@ -20,12 +19,7 @@ import batchesPayload from "@/data/batches.json";
 import type { DuplicateGroup, SubmissionRecord } from "@/types/alumni";
 
 export default function AdminPage() {
-  const [passcode, setPasscode] = useState("");
-  const [passInput, setPassInput] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
+  const [loading, setLoading] = useState(true);
   const [storageMode, setStorageMode] = useState<"firebase" | "local">("local");
   const [sheetSyncEnabled, setSheetSyncEnabled] = useState(false);
   const [records, setRecords] = useState<SubmissionRecord[]>([]);
@@ -36,50 +30,27 @@ export default function AdminPage() {
   const [batchFilter, setBatchFilter] = useState("all");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const fetchAdminData = useCallback(async (code: string) => {
+  const fetchAdminData = useCallback(async () => {
     setLoading(true);
-    setAuthError(null);
     try {
-      const res = await fetch("/api/submissions?mode=admin", {
-        headers: { "x-admin-passcode": code },
-      });
-      if (!res.ok) {
-        const err = await res.json();
-        setAuthError(err.error || "অ্যাডমিন পাসকোড সঠিক নয়।");
-        setUnlocked(false);
-        return false;
-      }
+      const res = await fetch("/api/submissions?mode=admin");
+      if (!res.ok) return;
       const data = await res.json();
       setRecords(data.records || []);
       setDuplicates(data.duplicates || []);
       setStorageMode(data.storageMode || "local");
       setSheetSyncEnabled(Boolean(data.sheetSyncEnabled));
-      setUnlocked(true);
-      setPasscode(code);
       if ((data.duplicates || []).length === 0) {
         setActiveTab("all");
       }
-      return true;
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("rtec_admin_passcode");
-    if (saved) {
-      fetchAdminData(saved);
-    }
+    fetchAdminData();
   }, [fetchAdminData]);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const ok = await fetchAdminData(passInput.trim());
-    if (ok) {
-      sessionStorage.setItem("rtec_admin_passcode", passInput.trim());
-      setPassInput("");
-    }
-  };
 
   const handleDeleteRecord = async (id: string) => {
     if (!confirm("আপনি কি নিশ্চিতভাবে এই এন্ট্রিটি মুছে ফেলতে চান?")) return;
@@ -87,10 +58,10 @@ export default function AdminPage() {
     try {
       const res = await fetch(`/api/submissions/${id}`, {
         method: "DELETE",
-        headers: { "x-admin-passcode": passcode },
+        headers: { "x-admin-panel": "true" },
       });
       if (res.ok) {
-        await fetchAdminData(passcode);
+        await fetchAdminData();
       }
     } finally {
       setBusyId(null);
@@ -115,11 +86,11 @@ export default function AdminPage() {
         toDelete.map((r) =>
           fetch(`/api/submissions/${r.id}`, {
             method: "DELETE",
-            headers: { "x-admin-passcode": passcode },
+            headers: { "x-admin-panel": "true" },
           })
         )
       );
-      await fetchAdminData(passcode);
+      await fetchAdminData();
     } finally {
       setBusyId(null);
     }
@@ -135,27 +106,27 @@ export default function AdminPage() {
   const handleExportExcel = async () => {
     const XLSX = await import("xlsx");
     const mapRow = (r: SubmissionRecord) => ({
-      "Dept_SL": r.roll || "",
-      "Exam_Roll_RegNo_ID": r.studentId,
-      "Student_Name": r.name,
-      "Department": r.department,
-      "Department_BN": r.departmentBn || "",
-      "Batch": batchDisplayName(r.batchId),
-      "Session": r.session || "",
-      "Job_Title_Designation": r.currentPosition,
-      "Company_Organization": r.currentCompany,
-      "Previous_Companies": r.previousCompanies
+      Dept_SL: r.roll || "",
+      Exam_Roll_RegNo_ID: r.studentId,
+      Student_Name: r.name,
+      Department: r.department,
+      Department_BN: r.departmentBn || "",
+      Batch: batchDisplayName(r.batchId),
+      Session: r.session || "",
+      Job_Title_Designation: r.currentPosition,
+      Company_Organization: r.currentCompany,
+      Previous_Companies: r.previousCompanies
         .map((p) => `${p.company}${p.position ? ` (${p.position})` : ""}`)
         .join("; "),
-      "LinkedIn": r.linkedin || "",
-      "Blood_Group": r.bloodGroup,
-      "Phone": r.phone,
-      "Guideline_For_Juniors": r.guidelineForJuniors || "",
-      "Factory_Review_Target": r.factoryReview?.targetType || "",
-      "Factory_Review_Company": r.factoryReview?.companyName || "",
-      "Factory_Review": r.factoryReview?.review || "",
-      "Submitted_At": r.createdAt,
-      "Updated_At": r.updatedAt,
+      LinkedIn: r.linkedin || "",
+      Blood_Group: r.bloodGroup,
+      Phone: r.phone,
+      Guideline_For_Juniors: r.guidelineForJuniors || "",
+      Factory_Review_Target: r.factoryReview?.targetType || "",
+      Factory_Review_Company: r.factoryReview?.companyName || "",
+      Factory_Review: r.factoryReview?.review || "",
+      Submitted_At: r.createdAt,
+      Updated_At: r.updatedAt,
     });
 
     const wb = XLSX.utils.book_new();
@@ -298,13 +269,7 @@ export default function AdminPage() {
     return records.filter((r) => {
       if (batchFilter !== "all" && r.batchId !== batchFilter) return false;
       if (!q) return true;
-      return [
-        r.name,
-        r.studentId,
-        r.department,
-        r.currentCompany,
-        r.phone,
-      ]
+      return [r.name, r.studentId, r.department, r.currentCompany, r.phone]
         .join(" ")
         .toLowerCase()
         .includes(q);
@@ -319,56 +284,6 @@ export default function AdminPage() {
     batchesPayload.batches.find((b) => b.batchId === batchId)?.shortLabel ||
     `ব্যাচ ${batchId}`;
 
-  if (!unlocked) {
-    return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <form
-          onSubmit={handleLogin}
-          className="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-6 sm:p-8 shadow-sm"
-        >
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
-            <Lock className="w-6 h-6" />
-          </div>
-          <h1 className="text-xl font-bold text-slate-900 mb-1">
-            অ্যাডমিন প্যানেল
-          </h1>
-          <p className="text-xs text-slate-500 mb-5">
-            ডুপ্লিকেট এন্ট্রি যাচাই এবং সকল তথ্য ম্যানেজ করতে অ্যাডমিন পাসকোড
-            দিন।
-          </p>
-          {authError && (
-            <p className="text-xs text-rose-600 mb-3 font-medium">
-              {authError}
-            </p>
-          )}
-          <input
-            type="password"
-            value={passInput}
-            onChange={(e) => setPassInput(e.target.value)}
-            placeholder="অ্যাডমিন পাসকোড..."
-            autoFocus
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm mb-4 focus:border-teal-600 focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={loading || !passInput.trim()}
-            className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 text-white text-sm font-semibold transition"
-          >
-            {loading ? "লোড হচ্ছে..." : "প্রবেশ করুন"}
-          </button>
-          <div className="mt-4 text-center">
-            <Link
-              href="/"
-              className="text-xs text-slate-500 hover:text-slate-800"
-            >
-              ← হোম পেজে ফিরুন
-            </Link>
-          </div>
-        </form>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen flex flex-col">
       <header className="bg-white border-b border-slate-200">
@@ -381,7 +296,7 @@ export default function AdminPage() {
               ← হোম পেজ
             </Link>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
-              অ্যাডমিন প্যানেল ও ডুপ্লিকেট যাচাই
+              ডাটা সংগ্রহ ম্যানেজার ও ডুপ্লিকেট যাচাই
             </h1>
           </div>
 
@@ -412,8 +327,8 @@ export default function AdminPage() {
             </span>
             <button
               type="button"
-              onClick={() => fetchAdminData(passcode)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              onClick={fetchAdminData}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               রিফ্রেশ
@@ -482,7 +397,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("duplicates")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition ${
+            className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
               activeTab === "duplicates"
                 ? "bg-amber-600 text-white"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -494,7 +409,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("all")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "all"
                 ? "bg-teal-700 text-white"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -504,218 +419,228 @@ export default function AdminPage() {
           </button>
         </div>
 
-        {/* DUPLICATE RESOLVER TAB */}
-        {activeTab === "duplicates" && (
-          <div className="space-y-5">
-            {duplicates.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center">
-                <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
-                <p className="font-bold text-slate-900">
-                  কোনো ডুপ্লিকেট এন্ট্রি নেই!
-                </p>
-                <p className="text-sm text-slate-500 mt-1">
-                  কেউ একই আইডি দিয়ে একাধিকবার সাবমিট করলে এখানে পাশাপাশি দেখা
-                  যাবে।
-                </p>
-              </div>
-            ) : (
-              duplicates.map((group) => (
-                <div
-                  key={group.key}
-                  className="bg-white rounded-3xl border border-amber-300 p-5 shadow-xs"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-100">
-                    <div className="flex items-center gap-2.5">
-                      <ShieldAlert className="w-5 h-5 text-amber-600" />
-                      <div>
-                        <h3 className="font-bold text-slate-900">
-                          {group.name}{" "}
-                          <span className="text-xs font-mono text-slate-500">
-                            ({group.studentId})
-                          </span>
-                        </h3>
-                        <p className="text-xs text-slate-600">
-                          {batchLabel(group.batchId)} • {group.department} •{" "}
-                          <strong>{group.records.length} বার সাবমিট হয়েছে</strong>
-                        </p>
+        {loading ? (
+          <div className="text-center py-12 text-sm text-slate-500">
+            ডেটা লোড হচ্ছে...
+          </div>
+        ) : (
+          <>
+            {activeTab === "duplicates" && (
+              <div className="space-y-5">
+                {duplicates.length === 0 ? (
+                  <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
+                    <p className="font-bold text-slate-900">
+                      কোনো ডুপ্লিকেট এন্ট্রি নেই!
+                    </p>
+                    <p className="text-sm text-slate-500 mt-1">
+                      কেউ একই আইডি দিয়ে একাধিকবার সাবমিট করলে এখানে পাশাপাশি
+                      দেখা যাবে।
+                    </p>
+                  </div>
+                ) : (
+                  duplicates.map((group) => (
+                    <div
+                      key={group.key}
+                      className="bg-white rounded-3xl border border-amber-300 p-5 shadow-xs"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-100">
+                        <div className="flex items-center gap-2.5">
+                          <ShieldAlert className="w-5 h-5 text-amber-600" />
+                          <div>
+                            <h3 className="font-bold text-slate-900">
+                              {group.name}{" "}
+                              <span className="text-xs font-mono text-slate-500">
+                                ({group.studentId})
+                              </span>
+                            </h3>
+                            <p className="text-xs text-slate-600">
+                              {batchLabel(group.batchId)} • {group.department} •{" "}
+                              <strong>
+                                {group.records.length} বার সাবমিট হয়েছে
+                              </strong>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {group.records.map((rec, idx) => (
+                          <div
+                            key={rec.id}
+                            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                          >
+                            <div className="space-y-1.5 text-xs sm:text-sm">
+                              <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-800">
+                                  এন্ট্রি #{idx + 1}
+                                </span>
+                                <span className="text-[11px] text-slate-500">
+                                  {new Date(rec.createdAt).toLocaleString(
+                                    "bn-BD"
+                                  )}
+                                </span>
+                              </div>
+                              <p>
+                                <strong>বর্তমান কর্মস্থল:</strong>{" "}
+                                {rec.currentCompany} ({rec.currentPosition})
+                              </p>
+                              <p className="flex items-center gap-1.5">
+                                <Phone className="w-3.5 h-3.5 text-teal-700" />
+                                <a
+                                  href={`tel:${rec.phone}`}
+                                  className="font-semibold text-teal-800 underline"
+                                >
+                                  {rec.phone}
+                                </a>
+                                <span className="text-slate-500">
+                                  • ব্লাড: {rec.bloodGroup}
+                                </span>
+                              </p>
+                              {rec.previousCompanies.length > 0 && (
+                                <p className="text-xs text-slate-600">
+                                  <strong>পূর্বের কোম্পানি:</strong>{" "}
+                                  {rec.previousCompanies
+                                    .map((p) => p.company)
+                                    .join(", ")}
+                                </p>
+                              )}
+                              {rec.guidelineForJuniors && (
+                                <p className="text-xs text-slate-600">
+                                  <strong>গাইডলাইন:</strong>{" "}
+                                  {rec.guidelineForJuniors}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+                              <button
+                                type="button"
+                                disabled={busyId === rec.id}
+                                onClick={() =>
+                                  handleKeepOneDeleteOthers(group, rec.id)
+                                }
+                                className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer"
+                              >
+                                এটি সঠিক — বাকিগুলো মুছুন
+                              </button>
+                              <Link
+                                href={`/edit/${rec.id}?token=${rec.editToken}`}
+                                className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 inline-flex items-center gap-1"
+                              >
+                                <Edit3 className="w-3 h-3" />
+                                এডিট
+                              </Link>
+                              <button
+                                type="button"
+                                disabled={busyId === rec.id}
+                                onClick={() => handleDeleteRecord(rec.id)}
+                                className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 cursor-pointer"
+                              >
+                                মুছুন
+                              </button>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </div>
+                  ))
+                )}
+              </div>
+            )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {group.records.map((rec, idx) => (
+            {activeTab === "all" && (
+              <div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-3.5 mb-4 flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <input
+                      type="text"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="নাম, আইডি, ফোন বা কোম্পানি দিয়ে খুঁজুন..."
+                      className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                    />
+                  </div>
+                  <select
+                    value={batchFilter}
+                    onChange={(e) => setBatchFilter(e.target.value)}
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                  >
+                    <option value="all">সকল ব্যাচ</option>
+                    {batchesPayload.batches.map((b) => (
+                      <option key={b.batchId} value={b.batchId}>
+                        {b.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {filteredRecords.length === 0 ? (
+                  <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                    কোনো এন্ট্রি পাওয়া যায়নি।
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {filteredRecords.map((rec) => (
                       <div
                         key={rec.id}
-                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                        className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
                       >
-                        <div className="space-y-1.5 text-xs sm:text-sm">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-slate-800">
-                              এন্ট্রি #{idx + 1}
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold">
+                              {batchLabel(rec.batchId)}
                             </span>
-                            <span className="text-[11px] text-slate-500">
-                              {new Date(rec.createdAt).toLocaleString("bn-BD")}
+                            <span className="font-bold text-slate-900">
+                              {rec.name}
+                            </span>
+                            <span className="text-xs font-mono text-slate-500">
+                              {rec.studentId}
                             </span>
                           </div>
-                          <p>
-                            <strong>বর্তমান কর্মস্থল:</strong>{" "}
-                            {rec.currentCompany} ({rec.currentPosition})
+                          <p className="text-xs text-slate-600">
+                            {rec.department} •{" "}
+                            <strong>{rec.currentCompany}</strong> (
+                            {rec.currentPosition})
                           </p>
-                          <p className="flex items-center gap-1.5">
-                            <Phone className="w-3.5 h-3.5 text-teal-700" />
+                          <p className="text-xs text-slate-500">
+                            ফোন:{" "}
                             <a
                               href={`tel:${rec.phone}`}
-                              className="font-semibold text-teal-800 underline"
+                              className="text-teal-700 font-semibold"
                             >
                               {rec.phone}
-                            </a>
-                            <span className="text-slate-500">
-                              • ব্লাড: {rec.bloodGroup}
-                            </span>
+                            </a>{" "}
+                            • ব্লাড গ্রুপ: {rec.bloodGroup}
                           </p>
-                          {rec.previousCompanies.length > 0 && (
-                            <p className="text-xs text-slate-600">
-                              <strong>পূর্বের কোম্পানি:</strong>{" "}
-                              {rec.previousCompanies
-                                .map((p) => p.company)
-                                .join(", ")}
-                            </p>
-                          )}
-                          {rec.guidelineForJuniors && (
-                            <p className="text-xs text-slate-600">
-                              <strong>গাইডলাইন:</strong>{" "}
-                              {rec.guidelineForJuniors}
-                            </p>
-                          )}
                         </div>
 
-                        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
-                          <button
-                            type="button"
-                            disabled={busyId === rec.id}
-                            onClick={() =>
-                              handleKeepOneDeleteOthers(group, rec.id)
-                            }
-                            className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold"
-                          >
-                            এটি সঠিক — বাকিগুলো মুছুন
-                          </button>
+                        <div className="flex items-center gap-2 shrink-0">
                           <Link
                             href={`/edit/${rec.id}?token=${rec.editToken}`}
-                            className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 inline-flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1"
                           >
-                            <Edit3 className="w-3 h-3" />
+                            <Edit3 className="w-3.5 h-3.5" />
                             এডিট
                           </Link>
                           <button
                             type="button"
                             disabled={busyId === rec.id}
                             onClick={() => handleDeleteRecord(rec.id)}
-                            className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100"
+                            className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 inline-flex items-center gap-1 cursor-pointer"
                           >
+                            <Trash2 className="w-3.5 h-3.5" />
                             মুছুন
                           </button>
                         </div>
                       </div>
                     ))}
                   </div>
-                </div>
-              ))
-            )}
-          </div>
-        )}
-
-        {/* ALL ENTRIES TAB */}
-        {activeTab === "all" && (
-          <div>
-            <div className="bg-white rounded-2xl border border-slate-200 p-3.5 mb-4 flex flex-col sm:flex-row gap-3">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="নাম, আইডি, ফোন বা কোম্পানি দিয়ে খুঁজুন..."
-                  className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
-                />
-              </div>
-              <select
-                value={batchFilter}
-                onChange={(e) => setBatchFilter(e.target.value)}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-              >
-                <option value="all">সকল ব্যাচ</option>
-                {batchesPayload.batches.map((b) => (
-                  <option key={b.batchId} value={b.batchId}>
-                    {b.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {filteredRecords.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-                কোনো এন্ট্রি পাওয়া যায়নি।
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {filteredRecords.map((rec) => (
-                  <div
-                    key={rec.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold">
-                          {batchLabel(rec.batchId)}
-                        </span>
-                        <span className="font-bold text-slate-900">
-                          {rec.name}
-                        </span>
-                        <span className="text-xs font-mono text-slate-500">
-                          {rec.studentId}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-600">
-                        {rec.department} •{" "}
-                        <strong>{rec.currentCompany}</strong> (
-                        {rec.currentPosition})
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        ফোন:{" "}
-                        <a
-                          href={`tel:${rec.phone}`}
-                          className="text-teal-700 font-semibold"
-                        >
-                          {rec.phone}
-                        </a>{" "}
-                        • ব্লাড গ্রুপ: {rec.bloodGroup}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <Link
-                        href={`/edit/${rec.id}?token=${rec.editToken}`}
-                        className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        এডিট
-                      </Link>
-                      <button
-                        type="button"
-                        disabled={busyId === rec.id}
-                        onClick={() => handleDeleteRecord(rec.id)}
-                        className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 inline-flex items-center gap-1"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        মুছুন
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                )}
               </div>
             )}
-          </div>
+          </>
         )}
       </main>
     </div>

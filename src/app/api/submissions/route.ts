@@ -7,29 +7,20 @@ import {
 } from "@/lib/store";
 import { isSheetSyncEnabled, syncToGoogleSheet } from "@/lib/sheet-sync";
 import type {
-  JuniorAlumniRecord,
   PublicAlumniRecord,
   SubmissionInput,
+  SubmissionRecord,
 } from "@/types/alumni";
 
-function getJuniorPasscode(): string {
-  return process.env.JUNIOR_PASSCODE?.trim() || "RTEC2026";
-}
-
-function getAdminPasscode(): string {
-  return process.env.ADMIN_PASSCODE?.trim() || "ADMIN2026";
-}
-
-function toPublicRecord(r: JuniorAlumniRecord | ReturnType<typeof Object>): PublicAlumniRecord {
-  const rec = r as JuniorAlumniRecord;
+function toPublicRecord(r: SubmissionRecord): PublicAlumniRecord {
   return {
-    id: rec.id,
-    batchId: rec.batchId,
-    department: rec.department,
-    name: rec.name,
-    currentCompany: rec.currentCompany,
-    currentPosition: rec.currentPosition,
-    updatedAt: rec.updatedAt,
+    id: r.id,
+    batchId: r.batchId,
+    department: r.department,
+    name: r.name,
+    currentCompany: r.currentCompany,
+    currentPosition: r.currentPosition,
+    updatedAt: r.updatedAt,
   };
 }
 
@@ -39,36 +30,12 @@ export async function GET(req: NextRequest) {
     const records = await listSubmissions();
 
     if (mode === "admin") {
-      const passcode = req.headers.get("x-admin-passcode")?.trim() || "";
-      if (passcode !== getAdminPasscode()) {
-        return NextResponse.json(
-          { error: "অ্যাডমিন পাসকোড সঠিক নয়।" },
-          { status: 401 }
-        );
-      }
       return NextResponse.json({
         mode: "admin",
         storageMode: getStorageMode(),
         sheetSyncEnabled: isSheetSyncEnabled(),
         records,
         duplicates: groupDuplicates(records),
-      });
-    }
-
-    if (mode === "junior") {
-      const passcode = req.headers.get("x-junior-passcode")?.trim() || "";
-      if (passcode !== getJuniorPasscode()) {
-        return NextResponse.json(
-          { error: "জুনিয়র এক্সেস কোড সঠিক নয়।" },
-          { status: 401 }
-        );
-      }
-      const juniorRecords: JuniorAlumniRecord[] = records.map(
-        ({ editToken: _secret, createdAt: _createdAt, ...rest }) => rest
-      );
-      return NextResponse.json({
-        mode: "junior",
-        records: juniorRecords,
       });
     }
 

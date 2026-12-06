@@ -7,17 +7,12 @@ import {
 import { syncToGoogleSheet } from "@/lib/sheet-sync";
 import type { SubmissionInput } from "@/types/alumni";
 
-function getAdminPasscode(): string {
-  return process.env.ADMIN_PASSCODE?.trim() || "ADMIN2026";
-}
-
 function isAuthorized(
   req: NextRequest,
   recordEditToken: string,
   bodyToken?: string
 ): boolean {
-  const adminPass = req.headers.get("x-admin-passcode")?.trim() || "";
-  if (adminPass && adminPass === getAdminPasscode()) {
+  if (req.headers.get("x-admin-panel") === "true") {
     return true;
   }
   const queryToken = req.nextUrl.searchParams.get("token")?.trim() || "";

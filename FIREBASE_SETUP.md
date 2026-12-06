@@ -6,13 +6,11 @@
 3. **Project Settings (Gear Icon) → Service accounts → Generate new private key** বাটনে ক্লিক করে JSON ফাইলটি ডাউনলোড করুন।
 
 ## ২. Environment Variables বসানো
-`.env.local` (লোকাল) অথবা **Vercel Project Settings → Environment Variables**-এ নিচের ৩টি ভেরিয়েবল দিন:
+`.env.local` (লোকাল) অথবা **Vercel Project Settings → Environment Variables**-এ নিচের ভেরিয়েবল দিন:
 - `FIREBASE_SERVICE_ACCOUNT_KEY` = ডাউনলোড করা JSON ফাইলের পুরো কন্টেন্ট (এক লাইনে) অথবা নিচের ৩টি আলাদা ভেরিয়েবল:
   - `FIREBASE_PROJECT_ID`
   - `FIREBASE_CLIENT_EMAIL`
   - `FIREBASE_PRIVATE_KEY`
-- `JUNIOR_PASSCODE` = যেমন `RTEC2026` (ক্যাম্পাসের জুনিয়রদের এই কোড দেবেন)
-- `ADMIN_PASSCODE` = আপনার নিজের গোপন অ্যাডমিন পাসকোড (ডুপ্লিকেট যাচাই ও ম্যানেজ করার জন্য)
 
 ## ৩. ৩টি Excel শিট ইমপোর্ট করা
 প্রজেক্ট রুট থেকে নিচের কমান্ড চালালে `src/data/batches.json` আপডেট হয়ে যাবে:
