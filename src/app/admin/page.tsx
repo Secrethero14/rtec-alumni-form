@@ -4,11 +4,15 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  Building2,
+  Calendar,
   CheckCircle2,
   Database,
   Download,
   Edit3,
+  Eye,
   FileSpreadsheet,
+  HeartHandshake,
   Lock,
   LogOut,
   Phone,
@@ -16,6 +20,7 @@ import {
   Search,
   ShieldAlert,
   Trash2,
+  X,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import batchesPayload from "@/data/batches.json";
@@ -40,6 +45,23 @@ export default function AdminPage() {
   const [batchFilter, setBatchFilter] = useState("all");
   const [deptFilter, setDeptFilter] = useState("all");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [selectedRecord, setSelectedRecord] = useState<SubmissionRecord | null>(
+    null
+  );
+
+  const formatDateTime = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleString("bn-BD", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return iso;
+    }
+  };
 
   const fetchAdminData = useCallback(async (code: string) => {
     setLoading(true);
@@ -766,7 +788,8 @@ export default function AdminPage() {
                     {filteredRecords.map((rec) => (
                       <div
                         key={rec.id}
-                        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                        onClick={() => setSelectedRecord(rec)}
+                        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 cursor-pointer transition-colors"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
@@ -785,19 +808,37 @@ export default function AdminPage() {
                             <strong>{rec.currentCompany}</strong> (
                             {rec.currentPosition})
                           </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            ফোন:{" "}
-                            <a
-                              href={`tel:${rec.phone}`}
-                              className="text-teal-700 dark:text-teal-400 font-semibold"
-                            >
-                              {rec.phone}
-                            </a>{" "}
-                            • ব্লাড গ্রুপ: {rec.bloodGroup}
+                          <p className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <span>
+                              ফোন:{" "}
+                              <a
+                                href={`tel:${rec.phone}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-teal-700 dark:text-teal-400 font-semibold hover:underline"
+                              >
+                                {rec.phone}
+                              </a>
+                            </span>
+                            <span>• ব্লাড গ্রুপ: {rec.bloodGroup}</span>
+                            <span className="inline-flex items-center gap-1">
+                              • <Calendar className="w-3 h-3" />{" "}
+                              {formatDateTime(rec.createdAt)}
+                            </span>
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div
+                          className="flex items-center gap-2 shrink-0"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedRecord(rec)}
+                            className="px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            বিস্তারিত
+                          </button>
                           <Link
                             href={`/edit/${rec.id}?token=${rec.editToken}`}
                             className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
@@ -824,6 +865,235 @@ export default function AdminPage() {
           </>
         )}
       </main>
+
+      {/* Submission Full Detail Modal */}
+      {selectedRecord && (
+        <div
+          onClick={() => setSelectedRecord(null)}
+          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl"
+          >
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
+                    {batchLabel(selectedRecord.batchId)}
+                  </span>
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    {selectedRecord.studentId}
+                  </span>
+                  {selectedRecord.roll && (
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                      • সিরিয়াল: {selectedRecord.roll}
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+                  {selectedRecord.name}
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  {selectedRecord.department}
+                  {selectedRecord.session ? ` • সেশন: ${selectedRecord.session}` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedRecord(null)}
+                className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="py-4 space-y-4 text-sm">
+              {/* Timestamps */}
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                  <strong>সাবমিট:</strong>{" "}
+                  {formatDateTime(selectedRecord.createdAt)}
+                </span>
+                {selectedRecord.updatedAt &&
+                  selectedRecord.updatedAt !== selectedRecord.createdAt && (
+                    <span>
+                      <strong>সর্বশেষ আপডেট:</strong>{" "}
+                      {formatDateTime(selectedRecord.updatedAt)}
+                    </span>
+                  )}
+              </div>
+
+              {/* Contact & Blood Group */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
+                    ফোন নম্বর
+                  </p>
+                  <a
+                    href={`tel:${selectedRecord.phone}`}
+                    className="font-semibold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center gap-1.5"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    {selectedRecord.phone}
+                  </a>
+                </div>
+                <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
+                    ব্লাড গ্রুপ
+                  </p>
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
+                    {selectedRecord.bloodGroup || "N/A"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Current Job */}
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  বর্তমান কর্মস্থল ও পদবী
+                </p>
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  {selectedRecord.currentCompany}
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  {selectedRecord.currentPosition}
+                </p>
+              </div>
+
+              {/* Previous Companies */}
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+                  আগের কোম্পানি
+                </p>
+                {selectedRecord.previousCompanies.length > 0 ? (
+                  <ul className="space-y-1.5 text-xs sm:text-sm">
+                    {selectedRecord.previousCompanies.map((p, i) => (
+                      <li
+                        key={`${p.company}-${i}`}
+                        className="text-slate-800 dark:text-slate-200"
+                      >
+                        <strong>{p.company}</strong>
+                        {p.position ? ` — ${p.position}` : ""}
+                        {p.duration ? ` (${p.duration})` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    দেওয়া হয়নি
+                  </p>
+                )}
+              </div>
+
+              {/* LinkedIn */}
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  LinkedIn
+                </p>
+                {selectedRecord.linkedin ? (
+                  selectedRecord.linkedin.startsWith("http") ? (
+                    <a
+                      href={selectedRecord.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-sky-700 dark:text-sky-400 underline break-all"
+                    >
+                      {selectedRecord.linkedin}
+                    </a>
+                  ) : (
+                    <p className="text-sm text-slate-900 dark:text-slate-100">
+                      {selectedRecord.linkedin}
+                    </p>
+                  )
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    দেওয়া হয়নি
+                  </p>
+                )}
+              </div>
+
+              {/* Guideline */}
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+                  <HeartHandshake className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                  অভিজ্ঞতা ও গাইডলাইন
+                </p>
+                {selectedRecord.guidelineForJuniors ? (
+                  <p className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">
+                    {selectedRecord.guidelineForJuniors}
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    দেওয়া হয়নি
+                  </p>
+                )}
+              </div>
+
+              {/* Factory Review */}
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                  ফ্যাক্টরি রিভিউ
+                </p>
+                {selectedRecord.factoryReview ? (
+                  <div>
+                    <p className="text-xs font-semibold text-teal-800 dark:text-teal-300 mb-1">
+                      {selectedRecord.factoryReview.companyName} (
+                      {selectedRecord.factoryReview.targetType === "present"
+                        ? "বর্তমান ফ্যাক্টরি"
+                        : selectedRecord.factoryReview.targetType === "previous"
+                        ? "আগের ফ্যাক্টরি"
+                        : "অন্যান্য"}
+                      )
+                    </p>
+                    <p className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">
+                      {selectedRecord.factoryReview.review}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    দেওয়া হয়নি
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Link
+                  href={`/edit/${selectedRecord.id}?token=${selectedRecord.editToken}`}
+                  className="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                  এডিট করুন
+                </Link>
+                <button
+                  type="button"
+                  disabled={busyId === selectedRecord.id}
+                  onClick={async () => {
+                    const id = selectedRecord.id;
+                    await handleDeleteRecord(id);
+                    setSelectedRecord(null);
+                  }}
+                  className="px-4 py-2 rounded-lg bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  মুছুন
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedRecord(null)}
+                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                বন্ধ করুন
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
