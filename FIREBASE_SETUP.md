@@ -11,6 +11,7 @@
   - `FIREBASE_PROJECT_ID`
   - `FIREBASE_CLIENT_EMAIL`
   - `FIREBASE_PRIVATE_KEY`
+- `ADMIN_PASSCODE` = `/admin` প্যানেলের পাসওয়ার্ড (ডিফল্ট `RTEC@2026`)
 
 ## ৩. ৩টি Excel শিট ইমপোর্ট করা
 প্রজেক্ট রুট থেকে নিচের কমান্ড চালালে `src/data/batches.json` আপডেট হয়ে যাবে:

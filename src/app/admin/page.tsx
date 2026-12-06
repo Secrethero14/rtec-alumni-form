@@ -9,6 +9,8 @@ import {
   Download,
   Edit3,
   FileSpreadsheet,
+  Lock,
+  LogOut,
   Phone,
   RefreshCw,
   Search,
@@ -20,7 +22,12 @@ import batchesPayload from "@/data/batches.json";
 import type { DuplicateGroup, SubmissionRecord } from "@/types/alumni";
 
 export default function AdminPage() {
-  const [loading, setLoading] = useState(true);
+  const [passcode, setPasscode] = useState("");
+  const [passInput, setPassInput] = useState("");
+  const [unlocked, setUnlocked] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
   const [storageMode, setStorageMode] = useState<
     "firebase" | "local" | "unconfigured"
   >("local");
@@ -34,27 +41,60 @@ export default function AdminPage() {
   const [deptFilter, setDeptFilter] = useState("all");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const fetchAdminData = useCallback(async () => {
+  const fetchAdminData = useCallback(async (code: string) => {
     setLoading(true);
+    setAuthError(null);
     try {
-      const res = await fetch("/api/submissions?mode=admin");
-      if (!res.ok) return;
+      const res = await fetch("/api/submissions", {
+        headers: { "x-admin-passcode": code },
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setAuthError(err.error || "পাসওয়ার্ড সঠিক নয়।");
+        setUnlocked(false);
+        return false;
+      }
       const data = await res.json();
       setRecords(data.records || []);
       setDuplicates(data.duplicates || []);
       setStorageMode(data.storageMode || "local");
       setSheetSyncEnabled(Boolean(data.sheetSyncEnabled));
+      setUnlocked(true);
+      setPasscode(code);
       if ((data.duplicates || []).length === 0) {
         setActiveTab("all");
       }
+      return true;
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchAdminData();
+    const saved = sessionStorage.getItem("rtec_admin_passcode");
+    if (saved) {
+      fetchAdminData(saved);
+    }
   }, [fetchAdminData]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = passInput.trim();
+    if (!trimmed) return;
+    const ok = await fetchAdminData(trimmed);
+    if (ok) {
+      sessionStorage.setItem("rtec_admin_passcode", trimmed);
+      setPassInput("");
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("rtec_admin_passcode");
+    setPasscode("");
+    setUnlocked(false);
+    setRecords([]);
+    setDuplicates([]);
+  };
 
   const handleDeleteRecord = async (id: string) => {
     if (!confirm("আপনি কি নিশ্চিতভাবে এই এন্ট্রিটি মুছে ফেলতে চান?")) return;
@@ -62,10 +102,10 @@ export default function AdminPage() {
     try {
       const res = await fetch(`/api/submissions/${id}`, {
         method: "DELETE",
-        headers: { "x-admin-panel": "true" },
+        headers: { "x-admin-passcode": passcode },
       });
       if (res.ok) {
-        await fetchAdminData();
+        await fetchAdminData(passcode);
       }
     } finally {
       setBusyId(null);
@@ -90,11 +130,11 @@ export default function AdminPage() {
         toDelete.map((r) =>
           fetch(`/api/submissions/${r.id}`, {
             method: "DELETE",
-            headers: { "x-admin-panel": "true" },
+            headers: { "x-admin-passcode": passcode },
           })
         )
       );
-      await fetchAdminData();
+      await fetchAdminData(passcode);
     } finally {
       setBusyId(null);
     }
@@ -308,24 +348,76 @@ export default function AdminPage() {
     batchesPayload.batches.find((b) => b.batchId === batchId)?.shortLabel ||
     `ব্যাচ ${batchId}`;
 
+  if (!unlocked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="w-full max-w-sm">
+          <div className="flex justify-end mb-3">
+            <ThemeToggle />
+          </div>
+          <form
+            onSubmit={handleLogin}
+            className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-1">
+              অ্যাডমিন প্যানেল
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
+              সংগৃহীত ডেটা দেখা, ডুপ্লিকেট যাচাই ও Excel ডাউনলোডের জন্য
+              অ্যাডমিন পাসওয়ার্ড দিন।
+            </p>
+            {authError && (
+              <p className="text-xs text-rose-600 dark:text-rose-400 mb-3 font-medium">
+                {authError}
+              </p>
+            )}
+            <input
+              type="password"
+              value={passInput}
+              onChange={(e) => setPassInput(e.target.value)}
+              placeholder="অ্যাডমিন পাসওয়ার্ড..."
+              autoFocus
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-base sm:text-sm mb-4 focus:border-teal-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={loading || !passInput.trim()}
+              className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              {loading ? "যাচাই হচ্ছে..." : "প্রবেশ করুন"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <Link
-                href="/"
-                className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
-              >
-                ← হোম পেজ
-              </Link>
               <h1 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-                ডাটা সংগ্রহ ম্যানেজার ও ডুপ্লিকেট যাচাই
+                অ্যাডমিন প্যানেল ও ডুপ্লিকেট যাচাই
               </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                কেবল অ্যাডমিনের জন্য সংরক্ষিত
+              </p>
             </div>
-            <div className="lg:hidden">
+            <div className="lg:hidden flex items-center gap-1.5">
               <ThemeToggle />
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="লগআউট"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
@@ -360,7 +452,7 @@ export default function AdminPage() {
             </span>
             <button
               type="button"
-              onClick={fetchAdminData}
+              onClick={() => fetchAdminData(passcode)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -382,8 +474,17 @@ export default function AdminPage() {
               <Download className="w-3.5 h-3.5" />
               CSV
             </button>
-            <div className="hidden lg:block">
+            <div className="hidden lg:flex items-center gap-1.5">
               <ThemeToggle />
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="লক করুন"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                লক
+              </button>
             </div>
           </div>
         </div>
@@ -398,9 +499,7 @@ export default function AdminPage() {
                 Vercel-এ Firebase Firestore এখনো কানেক্ট করা হয়নি
               </p>
               <p className="leading-relaxed">
-                এই কারণে ফর্ম সাবমিট করলে ডাটা সেভ করার জায়গা না পেয়ে এরর
-                দেখাচ্ছে। Firebase Console থেকে Service Account JSON নিয়ে Vercel
-                Settings → Environment Variables-এ{" "}
+                Vercel Settings → Environment Variables-এ{" "}
                 <code className="font-mono font-bold">
                   FIREBASE_SERVICE_ACCOUNT_KEY
                 </code>{" "}

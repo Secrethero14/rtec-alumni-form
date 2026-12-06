@@ -11,7 +11,6 @@ import {
   Copy,
   Droplets,
   Edit3,
-  ExternalLink,
   GraduationCap,
   HeartHandshake,
   Lock,
@@ -542,21 +541,10 @@ export default function AlumniForm({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <Link
-              href="/directory"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline"
-            >
-              অ্যালামনাই তালিকা দেখুন
-              <ExternalLink className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/"
-              className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-            >
-              হোম পেজে ফিরুন
-            </Link>
-          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-800">
+            সাবমিট করার পর এখানে শুধুমাত্র আপনার নিজের তথ্য সংরক্ষিত থাকবে —
+            অন্য কারও তথ্য দেখা যাবে না।
+          </p>
         </div>
       </div>
     );
@@ -610,18 +598,12 @@ export default function AlumniForm({
       <div className="max-w-3xl mx-auto px-2.5 sm:px-4 pt-5 sm:pt-6">
         {/* Header Card */}
         <div className="mb-5 px-1">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div className="mb-2.5">
             <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
               {mode === "edit"
                 ? "আপনার তথ্য এডিট করুন"
                 : `RTEC অ্যালামনাই তথ্য ফর্ম — ${batch.label}`}
             </h1>
-            <Link
-              href="/directory"
-              className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline underline-offset-4"
-            >
-              তালিকা দেখুন
-            </Link>
           </div>
 
           {/* Privacy Assurance Banner */}

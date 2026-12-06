@@ -7,42 +7,29 @@ import {
   StorageNotConfiguredError,
 } from "@/lib/store";
 import { isSheetSyncEnabled, syncToGoogleSheet } from "@/lib/sheet-sync";
-import type {
-  PublicAlumniRecord,
-  SubmissionInput,
-  SubmissionRecord,
-} from "@/types/alumni";
+import type { SubmissionInput } from "@/types/alumni";
 
-function toPublicRecord(r: SubmissionRecord): PublicAlumniRecord {
-  return {
-    id: r.id,
-    batchId: r.batchId,
-    department: r.department,
-    name: r.name,
-    currentCompany: r.currentCompany,
-    currentPosition: r.currentPosition,
-    updatedAt: r.updatedAt,
-  };
+function getAdminPasscode(): string {
+  return process.env.ADMIN_PASSCODE?.trim() || "RTEC@2026";
 }
 
 export async function GET(req: NextRequest) {
   try {
-    const mode = req.nextUrl.searchParams.get("mode") || "public";
-    const records = await listSubmissions();
-
-    if (mode === "admin") {
-      return NextResponse.json({
-        mode: "admin",
-        storageMode: getStorageMode(),
-        sheetSyncEnabled: isSheetSyncEnabled(),
-        records,
-        duplicates: groupDuplicates(records),
-      });
+    const passcode = req.headers.get("x-admin-passcode")?.trim() || "";
+    if (!passcode || passcode !== getAdminPasscode()) {
+      return NextResponse.json(
+        { error: "অনুমতি নেই। সঠিক অ্যাডমিন পাসওয়ার্ড দিন।" },
+        { status: 401 }
+      );
     }
 
+    const records = await listSubmissions();
     return NextResponse.json({
-      mode: "public",
-      records: records.map(toPublicRecord),
+      mode: "admin",
+      storageMode: getStorageMode(),
+      sheetSyncEnabled: isSheetSyncEnabled(),
+      records,
+      duplicates: groupDuplicates(records),
     });
   } catch (err) {
     console.error("GET /api/submissions error:", err);
