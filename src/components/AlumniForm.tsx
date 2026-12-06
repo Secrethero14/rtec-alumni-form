@@ -273,7 +273,7 @@ export default function AlumniForm({
       section3Reviewed ||
       phone.trim().length >= 6
   );
-  const s4Complete = Boolean(phone.replace(/[^\d]/g, "").length >= 8);
+  const s4Complete = Boolean(/^01\d{9}$/.test(phone.trim()));
 
   const progressPercent = useMemo(() => {
     let score = 0;
@@ -284,7 +284,7 @@ export default function AlumniForm({
     if (primaryPrevCompany.trim() || linkedin.trim()) score += 5;
     if (guideline.trim() || factoryReview?.review?.trim() || section3Reviewed)
       score += 20;
-    if (phone.replace(/[^\d]/g, "").length >= 8) score += 20;
+    if (/^01\d{9}$/.test(phone.trim())) score += 20;
     if (bloodGroup && bloodGroup !== "N/A") score += 5;
     if (s1Complete && s2Complete && s3Complete && s4Complete) {
       return 100;
@@ -394,9 +394,11 @@ export default function AlumniForm({
     if (!currentPosition.trim()) {
       nextErrors.currentPosition = "বর্তমান পদবী লিখুন";
     }
-    const phoneDigits = phone.replace(/[^\d]/g, "");
-    if (!phone.trim() || phoneDigits.length < 8) {
-      nextErrors.phone = "সঠিক ফোন নম্বর দিন (কমপক্ষে ৮-১১টি সংখ্যা)";
+    const cleanPhone = phone.trim();
+    if (!/^01\d{9}$/.test(cleanPhone)) {
+      nextErrors.phone = !cleanPhone.startsWith("01")
+        ? "ফোন নম্বর অবশ্যই 01 দিয়ে শুরু হতে হবে"
+        : "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -526,12 +528,27 @@ export default function AlumniForm({
     ? `${typeof window !== "undefined" ? window.location.origin : ""}/edit/${submittedResult.id}?token=${submittedResult.editToken}`
     : "";
 
+  const [copiedBatchShare, setCopiedBatchShare] = useState(false);
+
   const handleCopyEditLink = async () => {
     if (!editUrl) return;
     try {
       await navigator.clipboard.writeText(editUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleCopyBatchShareLink = async () => {
+    if (typeof window === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(
+        `${window.location.origin}/batch/${batch.batchId}`
+      );
+      setCopiedBatchShare(true);
+      setTimeout(() => setCopiedBatchShare(false), 2500);
     } catch {
       // ignore
     }
@@ -558,12 +575,13 @@ export default function AlumniForm({
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             {mode === "edit"
-              ? "আপনার তথ্য আপডেট হয়েছে"
-              : "ধন্যবাদ ভাই, আপনার তথ্য জমা হয়েছে"}
+              ? "আপনার তথ্য আপডেট করার জন্য ধন্যবাদ"
+              : "আপনার তথ্য দেওয়ার জন্য ধন্যবাদ"}
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
-            {selectedStudent?.name} ({department}) — তথ্য মূল RTEC ওয়েবসাইটে
-            তোলার জন্য সংরক্ষিত হয়েছে।
+            আপনি চাইলে তথ্য এডিট করতে পারেন। আপনার পরিচিত ব্যাচমেট ও বন্ধুদের
+            সাথে ফর্মের লিংকটি শেয়ার করুন এবং অ্যালামনাই ওয়েবসাইট তৈরি করতে
+            আমাদের তথ্য দিয়ে সহযোগিতা করুন। ধন্যবাদ।
           </p>
 
           {submittedResult.hasDuplicate && (
@@ -576,10 +594,10 @@ export default function AlumniForm({
             </div>
           )}
 
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-5">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-2">
               <Edit3 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-              পরে কোনো তথ্য বদলাতে চাইলে
+              পরে কোনো তথ্য বদলাতে বা লিংক শেয়ার করতে চাইলে
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
               নিচের এডিট লিংকটি রাখলে লগইন ছাড়াই পরে আপনার তথ্য আপডেট করতে
@@ -599,15 +617,20 @@ export default function AlumniForm({
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
               >
                 <Copy className="w-4 h-4" />
-                {copiedLink ? "লিংক কপি হয়েছে" : "এডিট লিংক কপি করুন"}
+                {copiedLink ? "এডিট লিংক কপি হয়েছে" : "এডিট লিংক কপি করুন"}
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyBatchShareLink}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-300 text-sm font-medium hover:bg-teal-50 dark:hover:bg-teal-950 transition cursor-pointer"
+              >
+                <Copy className="w-4 h-4" />
+                {copiedBatchShare
+                  ? "ব্যাচের লিংক কপি হয়েছে"
+                  : "ফর্ম লিংক শেয়ার করুন"}
               </button>
             </div>
           </div>
-
-          <p className="text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-800">
-            এখানে অন্য কারও তথ্য দেখা যায় না; শুধু আপনার নিজের তথ্যই এডিট করতে
-            পারবেন।
-          </p>
         </div>
       </div>
     );
@@ -668,16 +691,18 @@ export default function AlumniForm({
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-2.5 items-start text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <Lock className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              মূল ওয়েবসাইটে বাইরের মানুষ শুধু{" "}
               <strong className="font-semibold text-slate-900 dark:text-slate-100">
-                নাম, ডিপার্টমেন্ট ও বর্তমান কর্মস্থল
+                আপনার ডাটা সম্পূর্ণ সুরক্ষিত থাকবে।
               </strong>{" "}
-              দেখবে।{" "}
               <span className="font-semibold text-teal-900 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/70 px-1.5 py-0.5 rounded">
-                ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ কেবল RTEC ক্যাম্পাসের
-                জুনিয়রদের জন্য থাকবে
-              </span>
-              ।
+                ফোন নম্বর, গাইডলাইন বা অন্যান্য তথ্য আরটেকের (RTEC) রেজিস্টার্ড
+                ক্যাম্পাস শিক্ষার্থী ছাড়া অন্য কেউ দেখতে পারবে না।
+              </span>{" "}
+              সাধারণ পাবলিক ভিজিটররা শুধু আপনার{" "}
+              <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                নাম ও বর্তমান পজিশনের ডেজিগনেশন
+              </strong>{" "}
+              দেখতে পারবেন।
             </p>
           </div>
         </div>
@@ -802,14 +827,11 @@ export default function AlumniForm({
                       className={`${getFieldClass(fieldErrors.department)} disabled:bg-slate-100 dark:disabled:bg-slate-800`}
                     >
                       <option value="">ডিপার্টমেন্ট নির্বাচন করুন</option>
-                      {batch.departments.map((dept) => {
-                        const bn = deptBnLookup.get(dept);
-                        return (
-                          <option key={dept} value={dept}>
-                            {bn ? `${dept} (${bn})` : dept}
-                          </option>
-                        );
-                      })}
+                      {batch.departments.map((dept) => (
+                        <option key={dept} value={dept}>
+                          {dept}
+                        </option>
+                      ))}
                     </select>
                     {fieldErrors.department && (
                       <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
@@ -1146,20 +1168,24 @@ export default function AlumniForm({
 
                   {/* LinkedIn */}
                   <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
-                    <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1.5">
+                    <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1">
                       <span className="w-4 h-4 rounded-xs bg-[#0A66C2] text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">
                         in
                       </span>
-                      LinkedIn নাম বা লিংক{" "}
+                      LinkedIn লিংক বা আইডির নাম{" "}
                       <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                         (ঐচ্ছিক)
                       </span>
                     </label>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 leading-relaxed">
+                      LinkedIn আইডির লিংক পেস্ট করুন অথবা শুধু LinkedIn আইডির
+                      নাম লিখুন।
+                    </p>
                     <input
                       type="text"
                       value={linkedin}
                       onChange={(e) => setLinkedin(e.target.value)}
-                      placeholder="লিংক কপি না করতে চাইলে শুধু LinkedIn-এর নাম লিখুন"
+                      placeholder="লিংক পেস্ট করুন বা নাম লিখুন"
                       className={inputClass}
                     />
                   </div>
@@ -1226,14 +1252,23 @@ export default function AlumniForm({
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
-                      জুনিয়রদের জন্য পরামর্শ
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1">
+                      অভিজ্ঞতা ও গাইডলাইন শেয়ার করুন{" "}
+                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                        (ঐচ্ছিক)
+                      </span>
                     </label>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-2 leading-relaxed">
+                      ইন্টার্নশিপ, চাকরির সেক্টর বা কে কোন সেক্টরে যাবে — এগুলো
+                      নিয়ে আপনার অভিজ্ঞতা শেয়ার করুন। হতে পারে আপনার একটি
+                      অভিজ্ঞতাই একজন জুনিয়রের ক্যারিয়ার গাইডলাইনে যথেষ্ট
+                      ভূমিকা রাখবে।
+                    </p>
                     <textarea
                       rows={3}
                       value={guideline}
                       onChange={(e) => setGuideline(e.target.value)}
-                      placeholder="চাকরি খোঁজা, ইন্টারভিউ বা কাজের পরিবেশ নিয়ে জুনিয়রদের জন্য কোনো পরামর্শ থাকলে লিখুন"
+                      placeholder="আপনার অভিজ্ঞতা বা পরামর্শ লিখুন..."
                       className={inputClass}
                     />
                   </div>
@@ -1382,21 +1417,47 @@ export default function AlumniForm({
                       ref={phoneRef}
                       type="tel"
                       inputMode="numeric"
-                      pattern="[0-9+]*"
+                      maxLength={11}
+                      pattern="01[0-9]{9}"
                       autoComplete="tel"
                       value={phone}
                       onChange={(e) => {
-                        setPhone(e.target.value);
-                        if (e.target.value.replace(/[^\d]/g, "").length >= 8) {
+                        const digitsOnly = e.target.value
+                          .replace(/[^\d]/g, "")
+                          .slice(0, 11);
+                        setPhone(digitsOnly);
+                        if (
+                          digitsOnly.length >= 2 &&
+                          !digitsOnly.startsWith("01")
+                        ) {
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            phone: "ফোন নম্বর অবশ্যই 01 দিয়ে শুরু হতে হবে",
+                          }));
+                        } else if (
+                          digitsOnly.length === 11 &&
+                          digitsOnly.startsWith("01")
+                        ) {
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            phone: undefined,
+                          }));
+                        } else if (fieldErrors.phone) {
                           setFieldErrors((prev) => ({
                             ...prev,
                             phone: undefined,
                           }));
                         }
                       }}
-                      placeholder="01XXXXXXXXX"
+                      placeholder="01XXXXXXXXX (১১ ডিজিট)"
                       className={getFieldClass(fieldErrors.phone)}
                     />
+                    <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>01 দিয়ে শুরু, মোট ১১ ডিজিট</span>
+                      <span className="font-mono font-semibold">
+                        {phone.length}/11
+                      </span>
+                    </div>
                     {fieldErrors.phone && (
                       <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />

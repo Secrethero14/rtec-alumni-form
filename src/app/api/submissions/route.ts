@@ -62,6 +62,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!/^01\d{9}$/.test(body.phone.trim())) {
+      return NextResponse.json(
+        {
+          error:
+            "সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (অবশ্যই 01 দিয়ে শুরু)।",
+        },
+        { status: 400 }
+      );
+    }
+
     const { record, hasDuplicate } = await createSubmission(body);
     await syncToGoogleSheet("create", record);
     return NextResponse.json(
