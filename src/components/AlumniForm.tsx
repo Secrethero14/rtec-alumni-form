@@ -650,7 +650,7 @@ export default function AlumniForm({
             />
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-snug">
+          <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug">
             {progressNote.message}
           </p>
         </div>
@@ -668,9 +668,16 @@ export default function AlumniForm({
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-2.5 items-start text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <Lock className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              মূল ওয়েবসাইটে বাইরের মানুষ শুধু নাম, ডিপার্টমেন্ট ও বর্তমান
-              কর্মস্থল দেখবে। ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ কেবল RTEC
-              ক্যাম্পাসের জুনিয়রদের জন্য থাকবে।
+              মূল ওয়েবসাইটে বাইরের মানুষ শুধু{" "}
+              <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                নাম, ডিপার্টমেন্ট ও বর্তমান কর্মস্থল
+              </strong>{" "}
+              দেখবে।{" "}
+              <span className="font-semibold text-teal-900 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/70 px-1.5 py-0.5 rounded">
+                ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ কেবল RTEC ক্যাম্পাসের
+                জুনিয়রদের জন্য থাকবে
+              </span>
+              ।
             </p>
           </div>
         </div>
@@ -720,14 +727,14 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[0]}
             onFocus={() => setActiveSection(1)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
+            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(0)}
                 title="সেকশন ১: পরিচয়"
-                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[0].done
                     ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 1
@@ -941,14 +948,14 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[1]}
             onFocus={() => setActiveSection(2)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
+            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(1)}
                 title="সেকশন ২: কর্মস্থল"
-                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[1].done
                     ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 2
@@ -1165,14 +1172,14 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[2]}
             onFocus={() => setActiveSection(3)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
+            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(2)}
                 title="সেকশন ৩: গাইডলাইন ও রিভিউ"
-                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[2].done
                     ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 3
@@ -1321,14 +1328,14 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[3]}
             onFocus={() => setActiveSection(4)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
+            className="grid grid-cols-[32px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(3)}
                 title="সেকশন ৪: যোগাযোগ ও সাবমিট"
-                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[3].done
                     ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 4
@@ -1396,9 +1403,14 @@ export default function AlumniForm({
                         {fieldErrors.phone}
                       </p>
                     )}
-                    <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+                    <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
-                      ফোন নম্বর পাবলিকলি দেখাবে না — শুধু RTEC জুনিয়রদের জন্য
+                      <span>
+                        ফোন নম্বর পাবলিকলি দেখাবে না —{" "}
+                        <strong className="font-semibold text-teal-800 dark:text-teal-300">
+                          শুধু RTEC জুনিয়রদের জন্য
+                        </strong>
+                      </span>
                     </p>
                   </div>
 

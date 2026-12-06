@@ -47,8 +47,15 @@ export default function HomePage() {
             ব্যাচ অনুযায়ী অ্যালামনাই তথ্য ফর্ম
           </h1>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            আপনার ব্যাচ সিলেক্ট করে তথ্য জমা দিন। কোনো লগইন লাগবে না, আর এখানে
-            কেউ অন্যের তথ্য দেখতে পাবে না।
+            আপনার ব্যাচ সিলেক্ট করে তথ্য জমা দিন।{" "}
+            <strong className="font-semibold text-slate-900 dark:text-slate-100">
+              কোনো লগইন লাগবে না
+            </strong>
+            , আর এখানে{" "}
+            <strong className="font-semibold text-slate-900 dark:text-slate-100">
+              কেউ অন্যের তথ্য দেখতে পাবে না
+            </strong>
+            ।
           </p>
         </div>
 
@@ -103,9 +110,16 @@ export default function HomePage() {
         <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-3 items-start text-xs sm:text-sm text-slate-700 dark:text-slate-300">
           <Lock className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            মূল ওয়েবসাইটে তোলার পর বাইরের ভিজিটররা শুধু নাম, ডিপার্টমেন্ট ও
-            বর্তমান কর্মস্থল দেখবে। ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ
-            শুধু RTEC-এর জুনিয়রদের জন্য সংরক্ষিত থাকবে।
+            মূল ওয়েবসাইটে তোলার পর বাইরের ভিজিটররা শুধু{" "}
+            <strong className="font-semibold text-slate-900 dark:text-slate-100">
+              নাম, ডিপার্টমেন্ট ও বর্তমান কর্মস্থল
+            </strong>{" "}
+            দেখবে।{" "}
+            <span className="font-semibold text-teal-900 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/70 px-1.5 py-0.5 rounded">
+              ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ শুধু RTEC-এর জুনিয়রদের
+              জন্য সংরক্ষিত থাকবে
+            </span>
+            ।
           </p>
         </div>
       </main>

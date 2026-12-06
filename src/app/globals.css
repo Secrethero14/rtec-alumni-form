@@ -26,4 +26,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-bangla), var(--font-latin), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
