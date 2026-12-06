@@ -15,9 +15,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "RTEC অ্যালামনাই নেটওয়ার্ক | তথ্য ফর্ম ও ডিরেক্টরি",
+  title: "RTEC অ্যালামনাই তথ্য ফর্ম",
   description:
-    "RTEC ক্যাম্পাসের প্রাক্তন ভাইদের ক্যারিয়ার, গাইডলাইন ও যোগাযোগের কাস্টম ফর্ম এবং ডিরেক্টরি।",
+    "RTEC-এর ৩টি ব্যাচের গ্র্যাজুয়েটদের বর্তমান কর্মস্থল, অভিজ্ঞতা ও যোগাযোগের তথ্য সংগ্রহ ফর্ম।",
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('rtec_theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}}catch(e){}})();`;
@@ -36,14 +36,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F7F6F2] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900 dark:selection:text-teal-100 transition-colors">
+      <body className="min-h-full flex flex-col bg-[#F6F5F0] text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900 dark:selection:text-teal-100 transition-colors">
         <div className="flex-1 flex flex-col">{children}</div>
-        <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 py-4 px-4 text-center text-xs text-slate-600 dark:text-slate-400">
+        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 py-4 px-4 text-center text-xs text-slate-600 dark:text-slate-400">
           <p className="leading-relaxed">
             Any suggestion? Feedback? Error? Feel free to knock{" "}
             <a
               href="tel:01873275283"
-              className="font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+              className="font-semibold text-teal-800 dark:text-teal-400 hover:underline"
             >
               01873275283
             </a>{" "}

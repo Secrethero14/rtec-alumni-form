@@ -18,8 +18,6 @@ import {
   Phone,
   Plus,
   Search,
-  ShieldCheck,
-  Sparkles,
   Trash2,
   UserCheck,
   X,
@@ -57,46 +55,41 @@ function toBanglaDigits(num: number): string {
   return String(num).replace(/\d/g, (d) => digits[Number(d)]);
 }
 
-function getMotivation(percent: number): { message: string; timeLeft: string } {
+function getProgressNote(percent: number): { message: string; timeLeft: string } {
   if (percent >= 100) {
     return {
-      message:
-        "সব তথ্য একদম গুছানো হয়ে গেছে ভাই! নিচের সাবমিট বাটনে চাপ দিলেই কাজ শেষ।",
+      message: "প্রয়োজনীয় সব তথ্য দেওয়া হয়েছে, এখন সাবমিট করতে পারেন",
       timeLeft: "সাবমিটের জন্য প্রস্তুত",
     };
   }
   if (percent >= 75) {
     return {
-      message:
-        "একদম শেষ প্রান্তে! শুধু ফোন নম্বরটা দিলেই কমপ্লিট (নম্বর শুধু জুনিয়ররাই দেখবে)।",
-      timeLeft: "আর মাত্র ~৩০ সেকেন্ড",
+      message: "আর শুধু ফোন নম্বর দিলেই ফর্ম জমা হয়ে যাবে",
+      timeLeft: "প্রায় ৩০ সেকেন্ড বাকি",
     };
   }
   if (percent >= 50) {
     return {
       message:
-        "অর্ধেকের বেশি রাস্তা পার ভাই! আপনার বাস্তব অভিজ্ঞতা আর ছোট্ট একটা গাইডলাইন জুনিয়রদের অনেক কাজে আসবে।",
-      timeLeft: "আর ~১ মিনিট বাকি",
+        "অর্ধেক শেষ — আগের কাজের অভিজ্ঞতা বা জুনিয়রদের জন্য পরামর্শ থাকলে যোগ করতে পারেন",
+      timeLeft: "প্রায় ১ মিনিট বাকি",
     };
   }
   if (percent >= 25) {
     return {
-      message:
-        "পরিচয় পর্ব ডান! এবার বর্তমান কোম্পানি ও পদবী দিলে জুনিয়ররা ইন্ডাস্ট্রির খোঁজ পাবে।",
-      timeLeft: "আর ~১.৫ মিনিট বাকি",
+      message: "পরিচয় দেওয়া হয়েছে — এবার বর্তমান কোম্পানি ও পদবী লিখুন",
+      timeLeft: "প্রায় ১.৫ মিনিট বাকি",
     };
   }
   if (percent > 0) {
     return {
-      message:
-        "দারুণ শুরু! ডিপার্টমেন্ট সিলেক্ট করে নামের কয়েকটা অক্ষর লিখলেই আইডি অটোমেটিক বসে যাবে।",
-      timeLeft: "প্রায় ~২ মিনিট লাগবে",
+      message: "তালিকা থেকে নাম সিলেক্ট করলে আইডি অটো চলে আসবে",
+      timeLeft: "প্রায় ২ মিনিট লাগবে",
     };
   }
   return {
-    message:
-      "ক্যাম্পাসের জুনিয়রদের পাশে দাঁড়াতে মাত্র ২ মিনিট — শুরুটা করুন আপনার ডিপার্টমেন্ট দিয়ে।",
-    timeLeft: "প্রায় ~২ মিনিট লাগবে",
+    message: "ডিপার্টমেন্ট আর নাম বেছে নিলে বাকিটা দুই মিনিটেই শেষ করা যাবে",
+    timeLeft: "প্রায় ২ মিনিট লাগবে",
   };
 }
 
@@ -280,7 +273,7 @@ export default function AlumniForm({
       section3Reviewed ||
       phone.trim().length >= 6
   );
-  const s4Complete = Boolean(phone.trim().length >= 8);
+  const s4Complete = Boolean(phone.replace(/[^\d]/g, "").length >= 8);
 
   const progressPercent = useMemo(() => {
     let score = 0;
@@ -291,7 +284,7 @@ export default function AlumniForm({
     if (primaryPrevCompany.trim() || linkedin.trim()) score += 5;
     if (guideline.trim() || factoryReview?.review?.trim() || section3Reviewed)
       score += 20;
-    if (phone.trim().length >= 8) score += 20;
+    if (phone.replace(/[^\d]/g, "").length >= 8) score += 20;
     if (bloodGroup && bloodGroup !== "N/A") score += 5;
     if (s1Complete && s2Complete && s3Complete && s4Complete) {
       return 100;
@@ -315,7 +308,7 @@ export default function AlumniForm({
     s4Complete,
   ]);
 
-  const motivation = getMotivation(progressPercent);
+  const progressNote = getProgressNote(progressPercent);
 
   const scrollToSection = (idx: number) => {
     setActiveSection(idx + 1);
@@ -388,29 +381,27 @@ export default function AlumniForm({
     } = {};
 
     if (!department) {
-      nextErrors.department = "ডিপার্টমেন্ট নির্বাচন করা আবশ্যক।";
+      nextErrors.department = "ডিপার্টমেন্ট নির্বাচন করুন";
     }
     if (!selectedStudent) {
       nextErrors.student = department
-        ? "সাজেশন তালিকা থেকে আপনার নাম সিলেক্ট করুন।"
-        : "আগে ডিপার্টমেন্ট সিলেক্ট করে তারপর আপনার নাম বেছে নিন।";
+        ? "তালিকা থেকে আপনার নাম সিলেক্ট করুন"
+        : "আগে ডিপার্টমেন্ট সিলেক্ট করে তারপর নাম বেছে নিন";
     }
     if (!currentCompany.trim()) {
-      nextErrors.currentCompany = "বর্তমান কোম্পানি বা প্রতিষ্ঠানের নাম লিখুন।";
+      nextErrors.currentCompany = "বর্তমান কোম্পানির নাম লিখুন";
     }
     if (!currentPosition.trim()) {
-      nextErrors.currentPosition = "আপনার বর্তমান পদবী (Position) লিখুন।";
+      nextErrors.currentPosition = "বর্তমান পদবী লিখুন";
     }
     const phoneDigits = phone.replace(/[^\d]/g, "");
     if (!phone.trim() || phoneDigits.length < 8) {
-      nextErrors.phone = "সঠিক ফোন নম্বর দিন (কমপক্ষে ৮-১১টি সংখ্যা)।";
+      nextErrors.phone = "সঠিক ফোন নম্বর দিন (কমপক্ষে ৮-১১টি সংখ্যা)";
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
-      setError(
-        "লাল চিহ্নিত প্রয়োজনীয় ঘরগুলো পূরণ না করলে ফর্ম সাবমিট হবে না।"
-      );
+      setError("লাল চিহ্নিত ঘরগুলো পূরণ করুন");
 
       if (nextErrors.department && deptRef.current) {
         setActiveSection(1);
@@ -487,7 +478,7 @@ export default function AlumniForm({
         });
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || "আপডেট করতে সমস্যা হয়েছে।");
+          throw new Error(data.error || "আপডেট করা যায়নি, আবার চেষ্টা করুন");
         }
         setSubmittedResult({
           id: initialRecord.id,
@@ -502,7 +493,7 @@ export default function AlumniForm({
         });
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || "সাবমিট করতে সমস্যা হয়েছে।");
+          throw new Error(data.error || "সাবমিট করা যায়নি, আবার চেষ্টা করুন");
         }
         try {
           localStorage.setItem(
@@ -524,7 +515,7 @@ export default function AlumniForm({
         });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "কিছু একটা সমস্যা হয়েছে।");
+      setError(err instanceof Error ? err.message : "কিছু একটা সমস্যা হয়েছে");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } finally {
       setSubmitting(false);
@@ -547,63 +538,57 @@ export default function AlumniForm({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-teal-600 dark:focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50";
+    "w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-teal-700 dark:focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50 transition-colors";
 
   const getFieldClass = (hasErr?: string) =>
     hasErr
-      ? "w-full rounded-xl border-2 border-rose-500 dark:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-rose-600 focus:outline-none ring-2 ring-rose-200 dark:ring-rose-900/50"
+      ? "w-full rounded-lg border-2 border-rose-500 dark:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-rose-600 focus:outline-none ring-2 ring-rose-200 dark:ring-rose-900/50"
       : inputClass;
 
   // Success View
   if (submittedResult) {
     return (
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 py-8 sm:py-10">
+      <div className="max-w-2xl mx-auto px-4 py-8 sm:py-10">
         <div className="flex justify-end mb-3">
           <ThemeToggle />
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 rounded-3xl p-5 sm:p-8 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-5">
-            <Check className="w-7 h-7 stroke-[2.5]" />
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-5">
+            <Check className="w-6 h-6 stroke-[2.5]" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             {mode === "edit"
-              ? "আপনার তথ্য আপডেট হয়েছে!"
-              : "অসংখ্য ধন্যবাদ ভাই! আপনার তথ্য সংরক্ষিত হয়েছে।"}
+              ? "আপনার তথ্য আপডেট হয়েছে"
+              : "ধন্যবাদ ভাই, আপনার তথ্য জমা হয়েছে"}
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
-            {selectedStudent?.name} ({department}) — আপনার অভিজ্ঞতা ও তথ্য
-            RTEC-এর জুনিয়রদের জন্য অমূল্য হয়ে থাকবে।
+            {selectedStudent?.name} ({department}) — তথ্য মূল RTEC ওয়েবসাইটে
+            তোলার জন্য সংরক্ষিত হয়েছে।
           </p>
 
           {submittedResult.hasDuplicate && (
-            <div className="mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm flex gap-3">
+            <div className="mb-5 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm flex gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
-              <div>
-                <p className="font-semibold mb-0.5">
-                  একই আইডি দিয়ে একাধিক এন্ট্রি শনাক্ত হয়েছে
-                </p>
-                <p className="text-amber-800 dark:text-amber-300">
-                  চিন্তার কিছু নেই — দুটি তথ্যই অ্যাডমিন প্যানেলে সংরক্ষিত
-                  আছে। প্রয়োজনে আপনার সাথে ব্যক্তিগতভাবে যোগাযোগ করে সঠিকটি
-                  নিশ্চিত করা হবে।
-                </p>
-              </div>
+              <p>
+                এই আইডি দিয়ে আগেও একটি এন্ট্রি ছিল। দুটি এন্ট্রিই রাখা হয়েছে—দরকার
+                হলে যোগাযোগ করে ঠিকটি রেখে দেওয়া হবে।
+              </p>
             </div>
           )}
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 mb-6">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-5">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-2">
               <Edit3 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-              ভবিষ্যতে কোনো তথ্য ভুল মনে হলে বা পরিবর্তন করতে চাইলে
+              পরে কোনো তথ্য বদলাতে চাইলে
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
-              কোনো লগইন ছাড়াই নিচের গোপন এডিট লিংক দিয়ে যেকোনো সময় আপনার তথ্য
-              আপডেট করতে পারবেন:
+              নিচের এডিট লিংকটি রাখলে লগইন ছাড়াই পরে আপনার তথ্য আপডেট করতে
+              পারবেন।
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <Link
                 href={`/edit/${submittedResult.id}?token=${submittedResult.editToken}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 active:scale-[0.99] transition"
               >
                 <Edit3 className="w-4 h-4" />
                 তথ্য এডিট করুন
@@ -611,17 +596,17 @@ export default function AlumniForm({
               <button
                 type="button"
                 onClick={handleCopyEditLink}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
               >
                 <Copy className="w-4 h-4" />
-                {copiedLink ? "লিংক কপি হয়েছে!" : "এডিট লিংক কপি করুন"}
+                {copiedLink ? "লিংক কপি হয়েছে" : "এডিট লিংক কপি করুন"}
               </button>
             </div>
           </div>
 
           <p className="text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-800">
-            সাবমিট করার পর এখানে শুধুমাত্র আপনার নিজের তথ্য সংরক্ষিত থাকবে —
-            অন্য কারও তথ্য দেখা যাবে না।
+            এখানে অন্য কারও তথ্য দেখা যায় না; শুধু আপনার নিজের তথ্যই এডিট করতে
+            পারবেন।
           </p>
         </div>
       </div>
@@ -636,95 +621,95 @@ export default function AlumniForm({
   ];
 
   return (
-    <div className="pb-16">
-      {/* Sticky Top Progress Bar + Motivational Header */}
-      <div className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
+    <div className="pb-14">
+      {/* Sticky Top Progress Bar */}
+      <div className="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-3xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
-          <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shrink-0">
                 <GraduationCap className="w-3.5 h-3.5" />
                 {batch.shortLabel}
               </span>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
-                {motivation.timeLeft}
+              <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {progressNote.timeLeft}
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-xs sm:text-sm font-bold text-teal-800 dark:text-teal-300 tabular-nums">
-                {toBanglaDigits(progressPercent)}% সম্পন্ন
+                {toBanglaDigits(progressPercent)}%
               </span>
               <ThemeToggle />
             </div>
           </div>
 
-          <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-1.5">
+          <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-1.5">
             <div
-              className="h-full bg-gradient-to-r from-teal-600 to-emerald-500 rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-teal-700 dark:bg-teal-500 rounded-full transition-all duration-500 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 flex items-start gap-1.5 leading-snug">
-            <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-            <span>{motivation.message}</span>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-snug">
+            {progressNote.message}
           </p>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-3xl mx-auto px-2.5 sm:px-4 pt-5 sm:pt-6">
-        {/* Header Card */}
-        <div className="mb-5 px-1">
-          <div className="mb-2.5">
-            <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-              {mode === "edit"
-                ? "আপনার তথ্য এডিট করুন"
-                : `RTEC অ্যালামনাই তথ্য ফর্ম — ${batch.label}`}
-            </h1>
-          </div>
+      <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6">
+        <div className="mb-5">
+          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2.5">
+            {mode === "edit"
+              ? "জমা দেওয়া তথ্য এডিট করুন"
+              : `RTEC অ্যালামনাই ফর্ম — ${batch.label}`}
+          </h1>
 
-          {/* Privacy Assurance Banner */}
-          <div className="p-3.5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800/80 flex gap-3 items-start text-xs sm:text-sm text-teal-950 dark:text-teal-100">
-            <ShieldCheck className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-2.5 items-start text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <Lock className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              <strong>প্রাইভেসি নিশ্চয়তা:</strong> আপনার সব তথ্য সবার জন্য
-              উন্মুক্ত থাকবে না। বাইরের মানুষ কেবল আপনার{" "}
-              <span className="font-semibold">
-                নাম, ডিপার্টমেন্ট ও বর্তমান কর্মস্থল
-              </span>{" "}
-              দেখতে পারবে। ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ শুধুমাত্র{" "}
-              <span className="font-semibold">RTEC ক্যাম্পাসের জুনিয়ররাই</span>{" "}
-              দেখতে পারবে।
+              মূল ওয়েবসাইটে বাইরের মানুষ শুধু নাম, ডিপার্টমেন্ট ও বর্তমান
+              কর্মস্থল দেখবে। ফোন নম্বর, ব্লাড গ্রুপ, গাইডলাইন ও রিভিউ কেবল RTEC
+              ক্যাম্পাসের জুনিয়রদের জন্য থাকবে।
             </p>
           </div>
         </div>
 
         {/* Returning Browser Quick Edit Banner */}
         {mode === "create" && savedLocalEdit && (
-          <div className="mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-sm text-amber-950 dark:text-amber-100">
+          <div className="mb-5 p-3.5 sm:p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-sm text-amber-950 dark:text-amber-100 flex-1">
               <p className="font-semibold">
-                আপনি ইতোমধ্যে ফর্ম পূরণ করেছেন ({savedLocalEdit.name})
+                এই ব্রাউজার থেকে আগেই একটি ফর্ম জমা দেওয়া আছে (
+                {savedLocalEdit.name})
               </p>
-              <p className="text-xs text-amber-800 dark:text-amber-300">
-                কোনো তথ্য পরিবর্তন বা ঠিক করতে চাইলে নতুন করে ফর্ম না ভরে
-                সরাসরি এডিট করতে পারেন।
+              <p className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
+                চাইলে আগের তথ্য এডিট করতে পারেন অথবা নতুন ফর্ম পূরণ করতে পারেন।
               </p>
             </div>
-            <Link
-              href={`/edit/${savedLocalEdit.id}?token=${savedLocalEdit.editToken}`}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition shrink-0"
-            >
-              <Edit3 className="w-4 h-4" />
-              আগের তথ্য এডিট করুন
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href={`/edit/${savedLocalEdit.id}?token=${savedLocalEdit.editToken}`}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+                আগের তথ্য এডিট করুন
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSavedLocalEdit(null)}
+                aria-label="বন্ধ করুন"
+                className="p-2 rounded-lg text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
 
         {error && (
-          <div className="mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-start gap-2.5">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="mb-5 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -735,29 +720,29 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[0]}
             onFocus={() => setActiveSection(1)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[46px_1fr] gap-2 sm:gap-4 scroll-mt-32"
+            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(0)}
                 title="সেকশন ১: পরিচয়"
-                className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all shrink-0 cursor-pointer ${
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[0].done
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 1
-                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 ring-4 ring-teal-100 dark:ring-teal-900/40"
+                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300"
                     : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {stepperItems[0].done ? (
-                  <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.75]" />
+                  <Check className="w-4 h-4 stroke-[2.75]" />
                 ) : (
                   toBanglaDigits(1)
                 )}
               </button>
               <div
-                className={`w-[3px] flex-1 my-1.5 rounded-full transition-colors ${
+                className={`w-[2px] flex-1 my-1.5 rounded-full transition-colors ${
                   stepperItems[0].done
                     ? "bg-emerald-500"
                     : "bg-slate-200 dark:bg-slate-800"
@@ -765,33 +750,26 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 sm:pb-6 min-w-0">
+            <div className="pb-5 min-w-0">
               <div
-                className={`bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border p-4 sm:p-6 shadow-xs transition ${
+                className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 1
-                    ? "border-teal-300 dark:border-teal-700 ring-1 ring-teal-100 dark:ring-teal-900/40"
+                    ? "border-teal-600/50 dark:border-teal-600/60"
                     : "border-slate-200 dark:border-slate-800"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
-                      <UserCheck className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                        ১. আপনার পরিচয়
-                      </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        ডিপার্টমেন্ট সিলেক্ট করে নামের কয়েকটি অক্ষর লিখুন
-                      </p>
-                    </div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <UserCheck className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                      ১. পরিচয়
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      ডিপার্টমেন্ট সিলেক্ট করে নামের কয়েকটি অক্ষর লিখুন
+                    </p>
                   </div>
-                  {s1Complete && (
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full shrink-0">
-                      সম্পন্ন
-                    </span>
-                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -816,7 +794,7 @@ export default function AlumniForm({
                       }}
                       className={`${getFieldClass(fieldErrors.department)} disabled:bg-slate-100 dark:disabled:bg-slate-800`}
                     >
-                      <option value="">-- ডিপার্টমেন্ট নির্বাচন করুন --</option>
+                      <option value="">ডিপার্টমেন্ট নির্বাচন করুন</option>
                       {batch.departments.map((dept) => {
                         const bn = deptBnLookup.get(dept);
                         return (
@@ -840,14 +818,14 @@ export default function AlumniForm({
                     </label>
 
                     {selectedStudent ? (
-                      <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="min-w-0">
                           <p className="font-bold text-slate-900 dark:text-slate-100 text-base break-words">
                             {selectedStudent.name}
                           </p>
                           <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5 flex flex-wrap gap-x-3 gap-y-1">
                             <span>
-                              আইডি / রেজিস্ট্রেশন নং:{" "}
+                              আইডি:{" "}
                               <strong className="font-mono">
                                 {selectedStudent.id}
                               </strong>
@@ -874,7 +852,7 @@ export default function AlumniForm({
                             }}
                             className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline self-start sm:self-center shrink-0 cursor-pointer"
                           >
-                            নাম পরিবর্তন করুন
+                            বদলে নিন
                           </button>
                         )}
                       </div>
@@ -897,14 +875,14 @@ export default function AlumniForm({
                           }}
                           placeholder={
                             department
-                              ? "নামের প্রথম ২-৩টি অক্ষর লিখুন..."
-                              : "আগে উপরে ডিপার্টমেন্ট সিলেক্ট করুন"
+                              ? "নামের কয়েকটি অক্ষর লিখুন"
+                              : "আগে ডিপার্টমেন্ট বেছে নিন"
                           }
                           className={`${getFieldClass(fieldErrors.student)} pl-10 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:cursor-not-allowed`}
                         />
 
                         {showSuggestions && department && (
-                          <div className="absolute z-20 left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                          <div className="absolute z-20 left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
                             {filteredSuggestions.length > 0 ? (
                               filteredSuggestions.map((student) => (
                                 <button
@@ -920,7 +898,7 @@ export default function AlumniForm({
                                     }));
                                     setActiveSection(2);
                                   }}
-                                  className="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-teal-950/60 transition flex items-center justify-between gap-2 cursor-pointer"
+                                  className="w-full text-left px-3.5 py-2.5 min-h-[44px] hover:bg-teal-50 dark:hover:bg-teal-950/60 transition flex items-center justify-between gap-2 cursor-pointer"
                                 >
                                   <div className="min-w-0">
                                     <span className="font-medium text-sm text-slate-900 dark:text-slate-100 block truncate">
@@ -932,7 +910,7 @@ export default function AlumniForm({
                                       </span>
                                     )}
                                   </div>
-                                  <span className="text-xs font-mono text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md shrink-0">
+                                  <span className="text-xs font-mono text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded shrink-0">
                                     {student.id}
                                   </span>
                                 </button>
@@ -963,29 +941,29 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[1]}
             onFocus={() => setActiveSection(2)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[46px_1fr] gap-2 sm:gap-4 scroll-mt-32"
+            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(1)}
-                title="সেকশন ২: ক্যারিয়ার"
-                className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all shrink-0 cursor-pointer ${
+                title="সেকশন ২: কর্মস্থল"
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[1].done
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 2
-                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 ring-4 ring-teal-100 dark:ring-teal-900/40"
+                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300"
                     : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {stepperItems[1].done ? (
-                  <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.75]" />
+                  <Check className="w-4 h-4 stroke-[2.75]" />
                 ) : (
                   toBanglaDigits(2)
                 )}
               </button>
               <div
-                className={`w-[3px] flex-1 my-1.5 rounded-full transition-colors ${
+                className={`w-[2px] flex-1 my-1.5 rounded-full transition-colors ${
                   stepperItems[1].done
                     ? "bg-emerald-500"
                     : "bg-slate-200 dark:bg-slate-800"
@@ -993,40 +971,33 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 sm:pb-6 min-w-0">
+            <div className="pb-5 min-w-0">
               <div
-                className={`bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border p-4 sm:p-6 shadow-xs transition ${
+                className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 2
-                    ? "border-teal-300 dark:border-teal-700 ring-1 ring-teal-100 dark:ring-teal-900/40"
+                    ? "border-teal-600/50 dark:border-teal-600/60"
                     : "border-slate-200 dark:border-slate-800"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
-                      <Briefcase className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                        ২. বর্তমান ও পূর্বের কর্মস্থল
-                      </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        বাংলা বা ইংরেজি যেকোনো ভাষায় লিখতে পারেন
-                      </p>
-                    </div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <Briefcase className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                      ২. বর্তমান ও পূর্বের কর্মস্থল
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      বাংলা বা ইংরেজি যেকোনো ভাষায় লিখতে পারেন
+                    </p>
                   </div>
-                  {s2Complete && (
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full shrink-0">
-                      সম্পন্ন
-                    </span>
-                  )}
                 </div>
 
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
-                        বর্তমান কোম্পানি / প্রতিষ্ঠান{" "}
+                        বর্তমান কোম্পানি{" "}
                         <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -1042,7 +1013,7 @@ export default function AlumniForm({
                             }));
                           }
                         }}
-                        placeholder="যেমন: DBL Group / Square Textiles"
+                        placeholder="যেমন: DBL Group"
                         className={getFieldClass(fieldErrors.currentCompany)}
                       />
                       {fieldErrors.currentCompany && (
@@ -1054,8 +1025,7 @@ export default function AlumniForm({
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
-                        বর্তমান পদবী (Position){" "}
-                        <span className="text-rose-500">*</span>
+                        বর্তমান পদবী <span className="text-rose-500">*</span>
                       </label>
                       <input
                         ref={positionRef}
@@ -1070,7 +1040,7 @@ export default function AlumniForm({
                             }));
                           }
                         }}
-                        placeholder="যেমন: Asst. Production Officer"
+                        placeholder="যেমন: Production Officer"
                         className={getFieldClass(fieldErrors.currentPosition)}
                       />
                       {fieldErrors.currentPosition && (
@@ -1083,21 +1053,15 @@ export default function AlumniForm({
                   </div>
 
                   {/* Previous Company */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                        আগের কোম্পানি (যদি থাকে)
-                      </label>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                        অপশনাল
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1">
+                      আগের কোম্পানি{" "}
+                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                        (ঐচ্ছিক — না থাকলে খালি রাখুন)
                       </span>
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-2.5">
-                      সবাইকে দিতে হবে না — আপনি শুধু এক কোম্পানিতেই থাকলে এটি
-                      খালি রাখুন।
-                    </p>
+                    </label>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                       <input
                         type="text"
                         value={primaryPrevCompany}
@@ -1116,17 +1080,17 @@ export default function AlumniForm({
 
                     {(primaryPrevCompany.trim().length > 0 ||
                       extraPrevCompanies.length > 0) && (
-                      <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="mt-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <span className="text-xs text-slate-700 dark:text-slate-300">
-                          আপনার কি আরো কোথাও কাজ করার অভিজ্ঞতা আছে?
+                          আরো কোথাও কাজ করার অভিজ্ঞতা থাকলে যোগ করতে পারেন
                         </span>
                         <button
                           type="button"
                           onClick={() => setShowPrevModal(true)}
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-300 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-teal-950 transition shrink-0 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-300 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-teal-950 transition shrink-0 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
-                          আরও অভিজ্ঞতা যোগ করুন
+                          আরেকটি কোম্পানি যোগ করুন
                         </button>
                       </div>
                     )}
@@ -1136,7 +1100,7 @@ export default function AlumniForm({
                         {extraPrevCompanies.map((item, idx) => (
                           <div
                             key={`${item.company}-${idx}`}
-                            className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-teal-50/50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 text-xs sm:text-sm"
+                            className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"
                           >
                             <div className="min-w-0">
                               <span className="font-semibold text-slate-800 dark:text-slate-100">
@@ -1162,8 +1126,8 @@ export default function AlumniForm({
                                   prev.filter((_, i) => i !== idx)
                                 )
                               }
-                              className="text-slate-400 hover:text-rose-500 p-1 shrink-0 cursor-pointer"
-                              title="মুছে ফেলুন"
+                              className="text-slate-400 hover:text-rose-500 p-1.5 shrink-0 cursor-pointer"
+                              title="মুছুন"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1174,29 +1138,23 @@ export default function AlumniForm({
                   </div>
 
                   {/* LinkedIn */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <span className="w-4 h-4 rounded-xs bg-[#0A66C2] text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">
-                          in
-                        </span>
-                        LinkedIn নাম বা প্রোফাইল লিংক
-                      </label>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                        অপশনাল
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1.5">
+                      <span className="w-4 h-4 rounded-xs bg-[#0A66C2] text-white text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                        in
                       </span>
-                    </div>
+                      LinkedIn নাম বা লিংক{" "}
+                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                        (ঐচ্ছিক)
+                      </span>
+                    </label>
                     <input
                       type="text"
                       value={linkedin}
                       onChange={(e) => setLinkedin(e.target.value)}
-                      placeholder="শুধু আপনার LinkedIn নাম লিখলেই হবে"
+                      placeholder="লিংক কপি না করতে চাইলে শুধু LinkedIn-এর নাম লিখুন"
                       className={inputClass}
                     />
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                      ফর্ম থেকে বের হয়ে লিংক কপি করার ঝামেলা থাকলে শুধু নাম
-                      লিখে দিলেই জুনিয়ররা খুঁজে নিতে পারবে।
-                    </p>
                   </div>
                 </div>
               </div>
@@ -1207,29 +1165,29 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[2]}
             onFocus={() => setActiveSection(3)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[46px_1fr] gap-2 sm:gap-4 scroll-mt-32"
+            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(2)}
                 title="সেকশন ৩: গাইডলাইন ও রিভিউ"
-                className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all shrink-0 cursor-pointer ${
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[2].done
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 3
-                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 ring-4 ring-teal-100 dark:ring-teal-900/40"
+                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300"
                     : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {stepperItems[2].done ? (
-                  <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.75]" />
+                  <Check className="w-4 h-4 stroke-[2.75]" />
                 ) : (
                   toBanglaDigits(3)
                 )}
               </button>
               <div
-                className={`w-[3px] flex-1 my-1.5 rounded-full transition-colors ${
+                className={`w-[2px] flex-1 my-1.5 rounded-full transition-colors ${
                   stepperItems[2].done
                     ? "bg-emerald-500"
                     : "bg-slate-200 dark:bg-slate-800"
@@ -1237,72 +1195,54 @@ export default function AlumniForm({
               />
             </div>
 
-            <div className="pb-5 sm:pb-6 min-w-0">
+            <div className="pb-5 min-w-0">
               <div
-                className={`bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border p-4 sm:p-6 shadow-xs transition ${
+                className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 3
-                    ? "border-teal-300 dark:border-teal-700 ring-1 ring-teal-100 dark:ring-teal-900/40"
+                    ? "border-teal-600/50 dark:border-teal-600/60"
                     : "border-slate-200 dark:border-slate-800"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
-                      <HeartHandshake className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                        ৩. জুনিয়রদের জন্য গাইডলাইন ও রিভিউ
-                      </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        পুরো সেকশনটাই অপশনাল — চাইলে লিখতে পারেন, অথবা পরের
-                        ধাপে যেতে পারেন
-                      </p>
-                    </div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <HeartHandshake className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                      ৩. জুনিয়রদের জন্য পরামর্শ ও ফ্যাক্টরি রিভিউ
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      এই সেকশনটি ঐচ্ছিক — চাইলে লিখতে পারেন, বা পরের ধাপে যান
+                    </p>
                   </div>
-                  {s3Complete && (
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full shrink-0">
-                      সম্পন্ন
-                    </span>
-                  )}
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                        জুনিয়রদের জন্য গাইডলাইন / পরামর্শ
-                      </label>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                        অপশনাল
-                      </span>
-                    </div>
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                      জুনিয়রদের জন্য পরামর্শ
+                    </label>
                     <textarea
                       rows={3}
                       value={guideline}
                       onChange={(e) => setGuideline(e.target.value)}
-                      placeholder="ইন্টারভিউ, স্কিল ডেভেলপমেন্ট বা ইন্ডাস্ট্রি লাইফ নিয়ে জুনিয়রদের জন্য ছোট্ট কোনো পরামর্শ..."
+                      placeholder="চাকরি খোঁজা, ইন্টারভিউ বা কাজের পরিবেশ নিয়ে জুনিয়রদের জন্য কোনো পরামর্শ থাকলে লিখুন"
                       className={inputClass}
                     />
                   </div>
 
                   {/* Factory Review */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-                        ফ্যাক্টরি সম্পর্কে রিভিউ (২-৩ লাইন)
-                      </span>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                        অপশনাল
-                      </span>
-                    </div>
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-2">
+                      <Building2 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                      ফ্যাক্টরি সম্পর্কে রিভিউ
+                    </span>
 
                     {factoryReview ? (
-                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
                         <div className="flex items-start justify-between gap-2 mb-1.5">
                           <div>
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 px-2 py-0.5 rounded-md">
+                            <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 px-2 py-0.5 rounded">
                               {factoryReview.targetType === "present"
                                 ? "বর্তমান ফ্যাক্টরি"
                                 : factoryReview.targetType === "previous"
@@ -1313,7 +1253,7 @@ export default function AlumniForm({
                               {factoryReview.companyName}
                             </h4>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-3">
                             <button
                               type="button"
                               onClick={handleOpenReviewModal}
@@ -1338,17 +1278,17 @@ export default function AlumniForm({
                       <button
                         type="button"
                         onClick={handleOpenReviewModal}
-                        className="w-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:bg-teal-50/40 dark:hover:bg-teal-950/40 hover:border-teal-400 dark:hover:border-teal-600 transition p-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+                        className="w-full min-h-[44px] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:bg-teal-50/40 dark:hover:bg-teal-950/40 hover:border-teal-400 dark:hover:border-teal-600 transition p-3.5 text-left flex items-center justify-between gap-3 cursor-pointer"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <MessageSquareQuote className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0" />
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                              ফ্যাক্টরির পরিবেশ নিয়ে ২-৩ লাইনের রিভিউ দিন
+                              ফ্যাক্টরি সম্পর্কে ২-৩ লাইন লিখুন
                             </p>
                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                              ক্লিক করলে বর্তমান, পূর্বের বা অন্য যেকোনো
-                              ফ্যাক্টরি বেছে নেওয়ার পপআপ আসবে
+                              বর্তমান, আগের বা অন্য যেকোনো ফ্যাক্টরি সিলেক্ট
+                              করা যাবে
                             </p>
                           </div>
                         </div>
@@ -1365,9 +1305,9 @@ export default function AlumniForm({
                           setSection3Reviewed(true);
                           scrollToSection(3);
                         }}
-                        className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-800 dark:hover:text-teal-300 inline-flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-800 dark:hover:text-teal-300 inline-flex items-center gap-1 min-h-[36px] cursor-pointer"
                       >
-                        আপাতত স্কিপ করে শেষ ধাপে যান
+                        পরের ধাপে যান
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -1381,23 +1321,23 @@ export default function AlumniForm({
           <div
             ref={sectionRefs[3]}
             onFocus={() => setActiveSection(4)}
-            className="grid grid-cols-[28px_1fr] sm:grid-cols-[46px_1fr] gap-2 sm:gap-4 scroll-mt-32"
+            className="grid grid-cols-[28px_1fr] sm:grid-cols-[44px_1fr] gap-2.5 sm:gap-4 scroll-mt-28"
           >
             <div className="flex flex-col items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection(3)}
                 title="সেকশন ৪: যোগাযোগ ও সাবমিট"
-                className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all shrink-0 cursor-pointer ${
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-colors shrink-0 cursor-pointer ${
                   stepperItems[3].done
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 border-emerald-600 text-white"
                     : activeSection === 4
-                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 ring-4 ring-teal-100 dark:ring-teal-900/40"
+                    ? "bg-white dark:bg-slate-900 border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300"
                     : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {stepperItems[3].done ? (
-                  <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.75]" />
+                  <Check className="w-4 h-4 stroke-[2.75]" />
                 ) : (
                   toBanglaDigits(4)
                 )}
@@ -1406,31 +1346,24 @@ export default function AlumniForm({
 
             <div className="min-w-0">
               <div
-                className={`bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border p-4 sm:p-6 shadow-xs transition ${
+                className={`bg-white dark:bg-slate-900 rounded-xl border p-4 sm:p-6 transition-colors ${
                   activeSection === 4
-                    ? "border-teal-300 dark:border-teal-700 ring-1 ring-teal-100 dark:ring-teal-900/40"
+                    ? "border-teal-600/50 dark:border-teal-600/60"
                     : "border-slate-200 dark:border-slate-800"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                        ৪. যোগাযোগ ও সাবমিট
-                      </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        শেষ ধাপ — এরপরই সাবমিট হয়ে যাবে
-                      </p>
-                    </div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                      ৪. যোগাযোগ ও সাবমিট
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      ফোন নম্বর দিয়ে ফর্ম সাবমিট করুন
+                    </p>
                   </div>
-                  {s4Complete && (
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full shrink-0">
-                      সম্পন্ন
-                    </span>
-                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -1463,25 +1396,20 @@ export default function AlumniForm({
                         {fieldErrors.phone}
                       </p>
                     )}
-                    <p className="mt-1.5 text-xs text-teal-800 dark:text-teal-200 bg-teal-50/70 dark:bg-teal-950/60 border border-teal-100 dark:border-teal-900 px-3 py-1.5 rounded-lg inline-flex items-start sm:items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 sm:mt-0" />
-                      <span>
-                        আপনার ফোন নম্বর সবাইকে দেখানো হবে না — শুধুমাত্র RTEC
-                        ক্যাম্পাসের জুনিয়ররাই দেখতে পারবে।
-                      </span>
+                    <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
+                      ফোন নম্বর পাবলিকলি দেখাবে না — শুধু RTEC জুনিয়রদের জন্য
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <Droplets className="w-4 h-4 text-rose-500" />
-                        রক্তের গ্রুপ (Blood Group)
-                      </label>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                        অপশনাল
+                    <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1.5">
+                      <Droplets className="w-4 h-4 text-rose-500" />
+                      ব্লাড গ্রুপ{" "}
+                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                        (ঐচ্ছিক)
                       </span>
-                    </div>
+                    </label>
                     <select
                       value={bloodGroup}
                       onChange={(e) => setBloodGroup(e.target.value)}
@@ -1489,34 +1417,22 @@ export default function AlumniForm({
                     >
                       {BLOOD_GROUPS.map((bg) => (
                         <option key={bg} value={bg}>
-                          {bg === "N/A" ? "N/A (জানা নেই / দিতে চাই না)" : bg}
+                          {bg === "N/A" ? "N/A (জানা নেই)" : bg}
                         </option>
                       ))}
                     </select>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <strong className="text-slate-800 dark:text-slate-100">
-                      তথ্য প্রদর্শনের নিয়ম:
-                    </strong>{" "}
-                    সাবমিট করার পর যেকোনো সময় আপনি আপনার তথ্য এডিট করতে
-                    পারবেন। বাইরের ভিজিটররা শুধু{" "}
-                    <span className="font-medium text-slate-800 dark:text-slate-100">
-                      নাম, ডিপার্টমেন্ট ও বর্তমান কোম্পানি
-                    </span>{" "}
-                    দেখবে; বাকি সব তথ্য কেবল RTEC জুনিয়রদের জন্য সংরক্ষিত থাকবে।
-                  </div>
-
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 px-6 rounded-2xl bg-teal-700 hover:bg-teal-800 disabled:bg-teal-400 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] py-3 px-6 rounded-lg bg-teal-700 hover:bg-teal-800 active:scale-[0.99] disabled:bg-teal-400 text-white font-bold text-base transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {submitting
-                      ? "সংরক্ষণ করা হচ্ছে..."
+                      ? "জমা হচ্ছে..."
                       : mode === "edit"
-                      ? "পরিবর্তনগুলো সেভ করুন"
-                      : "তথ্য সাবমিট করুন"}
+                      ? "তথ্য আপডেট করুন"
+                      : "ফর্ম সাবমিট করুন"}
                     {!submitting && <Check className="w-5 h-5" />}
                   </button>
                 </div>
@@ -1528,8 +1444,8 @@ export default function AlumniForm({
 
       {/* Modal: Extra Previous Companies */}
       {showPrevModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 আগের আরেকটি কোম্পানি যোগ করুন
@@ -1537,7 +1453,7 @@ export default function AlumniForm({
               <button
                 type="button"
                 onClick={() => setShowPrevModal(false)}
-                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
+                className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1557,7 +1473,7 @@ export default function AlumniForm({
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  পদবী (Position)
+                  পদবী
                 </label>
                 <input
                   type="text"
@@ -1569,7 +1485,7 @@ export default function AlumniForm({
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  সময়কাল (অপশনাল)
+                  সময়কাল (ঐচ্ছিক)
                 </label>
                 <input
                   type="text"
@@ -1584,7 +1500,7 @@ export default function AlumniForm({
               <button
                 type="button"
                 onClick={() => setShowPrevModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 বাতিল
               </button>
@@ -1592,7 +1508,7 @@ export default function AlumniForm({
                 type="button"
                 onClick={handleAddExtraPrevCompany}
                 disabled={!modalPrevCompany.trim()}
-                className="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 cursor-pointer"
               >
                 যোগ করুন
               </button>
@@ -1603,16 +1519,16 @@ export default function AlumniForm({
 
       {/* Modal: Factory Review */}
       {showReviewModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                ফ্যাক্টরি সম্পর্কে আপনার রিভিউ
+                ফ্যাক্টরি সম্পর্কে রিভিউ
               </h3>
               <button
                 type="button"
                 onClick={() => setShowReviewModal(false)}
-                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
+                className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1621,7 +1537,7 @@ export default function AlumniForm({
             <div className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                  কোন ফ্যাক্টরি সম্পর্কে রিভিউ দিচ্ছেন?
+                  কোন ফ্যাক্টরি সম্পর্কে লিখছেন?
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -1644,7 +1560,7 @@ export default function AlumniForm({
                           setReviewCompanyName("");
                         }
                       }}
-                      className={`px-2 sm:px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      className={`min-h-[40px] px-2 sm:px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                         reviewTargetType === opt.id
                           ? "bg-teal-700 border-teal-700 text-white"
                           : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
@@ -1657,7 +1573,7 @@ export default function AlumniForm({
               </div>
 
               {reviewTargetType === "present" ? (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                   <span className="text-xs text-slate-500 dark:text-slate-400 block">
                     বর্তমান কোম্পানি:
                   </span>
@@ -1687,14 +1603,13 @@ export default function AlumniForm({
               ) : (
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    কোম্পানি / ফ্যাক্টরির নাম{" "}
-                    <span className="text-rose-500">*</span>
+                    ফ্যাক্টরির নাম <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={reviewCompanyName}
                     onChange={(e) => setReviewCompanyName(e.target.value)}
-                    placeholder="ফ্যাক্টরির নাম লিখুন..."
+                    placeholder="ফ্যাক্টরির নাম লিখুন"
                     className={inputClass}
                   />
                 </div>
@@ -1709,7 +1624,7 @@ export default function AlumniForm({
                   rows={3}
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
-                  placeholder="নতুন ফ্রেশার বা জুনিয়রদের জন্য এই ফ্যাক্টরি কেমন..."
+                  placeholder="নতুন ফ্রেশার বা জুনিয়রদের জন্য এই ফ্যাক্টরি কেমন"
                   className={inputClass}
                 />
               </div>
@@ -1719,7 +1634,7 @@ export default function AlumniForm({
               <button
                 type="button"
                 onClick={() => setShowReviewModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 বাতিল
               </button>
@@ -1732,9 +1647,9 @@ export default function AlumniForm({
                     ? !currentCompany.trim()
                     : !reviewCompanyName.trim())
                 }
-                className="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 cursor-pointer"
               >
-                রিভিউ সেভ করুন
+                সেভ করুন
               </button>
             </div>
           </div>

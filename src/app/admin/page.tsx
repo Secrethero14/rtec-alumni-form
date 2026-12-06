@@ -357,7 +357,7 @@ export default function AdminPage() {
           </div>
           <form
             onSubmit={handleLogin}
-            className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm"
+            className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8"
           >
             <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
               <Lock className="w-6 h-6" />
@@ -589,21 +589,21 @@ export default function AdminPage() {
             {activeTab === "duplicates" && (
               <div className="space-y-5">
                 {duplicates.length === 0 ? (
-                  <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" />
                     <p className="font-bold text-slate-900 dark:text-slate-100">
-                      কোনো ডুপ্লিকেট এন্ট্রি নেই!
+                      কোনো ডুপ্লিকেট এন্ট্রি নেই
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                      কেউ একই আইডি দিয়ে একাধিকবার সাবমিট করলে এখানে পাশাপাশি
-                      দেখা যাবে।
+                      একই আইডি দিয়ে একাধিকবার সাবমিট হলে এখানে পাশাপাশি দেখা
+                      যাবে
                     </p>
                   </div>
                 ) : (
                   duplicates.map((group) => (
                     <div
                       key={group.key}
-                      className="bg-white dark:bg-slate-900 rounded-3xl border border-amber-300 dark:border-amber-700 p-4 sm:p-5 shadow-xs"
+                      className="bg-white dark:bg-slate-900 rounded-xl border border-amber-300 dark:border-amber-700 p-4 sm:p-5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-100 dark:border-amber-900/60">
                         <div className="flex items-center gap-2.5">
@@ -758,7 +758,7 @@ export default function AdminPage() {
                 </div>
 
                 {filteredRecords.length === 0 ? (
-                  <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                  <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                     কোনো এন্ট্রি পাওয়া যায়নি।
                   </div>
                 ) : (
@@ -766,7 +766,7 @@ export default function AdminPage() {
                     {filteredRecords.map((rec) => (
                       <div
                         key={rec.id}
-                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
