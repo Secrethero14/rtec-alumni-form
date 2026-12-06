@@ -181,6 +181,13 @@ export default function AlumniForm({
   const [activeSection, setActiveSection] = useState<number>(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{
+    department?: string;
+    student?: string;
+    currentCompany?: string;
+    currentPosition?: string;
+    phone?: string;
+  }>({});
   const [submittedResult, setSubmittedResult] = useState<{
     id: string;
     editToken: string;
@@ -200,6 +207,11 @@ export default function AlumniForm({
     useRef<HTMLDivElement>(null),
     useRef<HTMLDivElement>(null),
   ];
+  const deptRef = useRef<HTMLSelectElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const companyRef = useRef<HTMLInputElement>(null);
+  const positionRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (mode !== "create") return;
@@ -367,23 +379,84 @@ export default function AlumniForm({
     e.preventDefault();
     setError(null);
 
-    if (!department || !selectedStudent) {
-      setError("অনুগ্রহ করে সেকশন ১-এ আপনার ডিপার্টমেন্ট ও নাম সিলেক্ট করুন।");
-      scrollToSection(0);
-      return;
+    const nextErrors: {
+      department?: string;
+      student?: string;
+      currentCompany?: string;
+      currentPosition?: string;
+      phone?: string;
+    } = {};
+
+    if (!department) {
+      nextErrors.department = "ডিপার্টমেন্ট নির্বাচন করা আবশ্যক।";
     }
-    if (!currentCompany.trim() || !currentPosition.trim()) {
-      setError("অনুগ্রহ করে সেকশন ২-এ আপনার বর্তমান কোম্পানি ও পদবী লিখুন।");
-      scrollToSection(1);
-      return;
+    if (!selectedStudent) {
+      nextErrors.student = department
+        ? "সাজেশন তালিকা থেকে আপনার নাম সিলেক্ট করুন।"
+        : "আগে ডিপার্টমেন্ট সিলেক্ট করে তারপর আপনার নাম বেছে নিন।";
     }
-    if (!phone.trim() || phone.trim().length < 8) {
+    if (!currentCompany.trim()) {
+      nextErrors.currentCompany = "বর্তমান কোম্পানি বা প্রতিষ্ঠানের নাম লিখুন।";
+    }
+    if (!currentPosition.trim()) {
+      nextErrors.currentPosition = "আপনার বর্তমান পদবী (Position) লিখুন।";
+    }
+    const phoneDigits = phone.replace(/[^\d]/g, "");
+    if (!phone.trim() || phoneDigits.length < 8) {
+      nextErrors.phone = "সঠিক ফোন নম্বর দিন (কমপক্ষে ৮-১১টি সংখ্যা)।";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
       setError(
-        "অনুগ্রহ করে সেকশন ৪-এ আপনার সঠিক ফোন নম্বর লিখুন (এটি শুধু জুনিয়ররা দেখবে)।"
+        "লাল চিহ্নিত প্রয়োজনীয় ঘরগুলো পূরণ না করলে ফর্ম সাবমিট হবে না।"
       );
-      scrollToSection(3);
+
+      if (nextErrors.department && deptRef.current) {
+        setActiveSection(1);
+        deptRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => deptRef.current?.focus({ preventScroll: true }), 250);
+      } else if (nextErrors.student && nameInputRef.current) {
+        setActiveSection(1);
+        setShowSuggestions(true);
+        nameInputRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        setTimeout(
+          () => nameInputRef.current?.focus({ preventScroll: true }),
+          250
+        );
+      } else if (nextErrors.currentCompany && companyRef.current) {
+        setActiveSection(2);
+        companyRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        setTimeout(
+          () => companyRef.current?.focus({ preventScroll: true }),
+          250
+        );
+      } else if (nextErrors.currentPosition && positionRef.current) {
+        setActiveSection(2);
+        positionRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        setTimeout(
+          () => positionRef.current?.focus({ preventScroll: true }),
+          250
+        );
+      } else if (nextErrors.phone && phoneRef.current) {
+        setActiveSection(4);
+        phoneRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => phoneRef.current?.focus({ preventScroll: true }), 250);
+      }
       return;
     }
+
+    if (!selectedStudent) return;
+    setFieldErrors({});
 
     setSubmitting(true);
     try {
@@ -475,6 +548,11 @@ export default function AlumniForm({
 
   const inputClass =
     "w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-teal-600 dark:focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50";
+
+  const getFieldClass = (hasErr?: string) =>
+    hasErr
+      ? "w-full rounded-xl border-2 border-rose-500 dark:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-rose-600 focus:outline-none ring-2 ring-rose-200 dark:ring-rose-900/50"
+      : inputClass;
 
   // Success View
   if (submittedResult) {
@@ -652,7 +730,7 @@ export default function AlumniForm({
         )}
 
         {/* Form with Side Vertical Stepper ("পাশে লম্বা টান + গোল্লা + টিকমার্ক") */}
-        <form onSubmit={handleSubmit} className="space-y-0">
+        <form onSubmit={handleSubmit} noValidate className="space-y-0">
           {/* SECTION 1: IDENTITY */}
           <div
             ref={sectionRefs[0]}
@@ -722,6 +800,7 @@ export default function AlumniForm({
                       ডিপার্টমেন্ট <span className="text-rose-500">*</span>
                     </label>
                     <select
+                      ref={deptRef}
                       value={department}
                       disabled={mode === "edit"}
                       onChange={(e) => {
@@ -729,8 +808,13 @@ export default function AlumniForm({
                         setSelectedStudent(null);
                         setNameQuery("");
                         setShowSuggestions(false);
+                        setFieldErrors((prev) => ({
+                          ...prev,
+                          department: undefined,
+                          student: undefined,
+                        }));
                       }}
-                      className={`${inputClass} disabled:bg-slate-100 dark:disabled:bg-slate-800`}
+                      className={`${getFieldClass(fieldErrors.department)} disabled:bg-slate-100 dark:disabled:bg-slate-800`}
                     >
                       <option value="">-- ডিপার্টমেন্ট নির্বাচন করুন --</option>
                       {batch.departments.map((dept) => {
@@ -742,6 +826,12 @@ export default function AlumniForm({
                         );
                       })}
                     </select>
+                    {fieldErrors.department && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        {fieldErrors.department}
+                      </p>
+                    )}
                   </div>
 
                   <div className="relative">
@@ -792,6 +882,7 @@ export default function AlumniForm({
                       <div className="relative">
                         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 sm:top-3" />
                         <input
+                          ref={nameInputRef}
                           type="text"
                           disabled={!department}
                           value={nameQuery}
@@ -799,13 +890,17 @@ export default function AlumniForm({
                           onChange={(e) => {
                             setNameQuery(e.target.value);
                             setShowSuggestions(true);
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              student: undefined,
+                            }));
                           }}
                           placeholder={
                             department
                               ? "নামের প্রথম ২-৩টি অক্ষর লিখুন..."
                               : "আগে উপরে ডিপার্টমেন্ট সিলেক্ট করুন"
                           }
-                          className={`${inputClass} pl-10 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:cursor-not-allowed`}
+                          className={`${getFieldClass(fieldErrors.student)} pl-10 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:cursor-not-allowed`}
                         />
 
                         {showSuggestions && department && (
@@ -819,6 +914,10 @@ export default function AlumniForm({
                                     setSelectedStudent(student);
                                     setNameQuery(student.name);
                                     setShowSuggestions(false);
+                                    setFieldErrors((prev) => ({
+                                      ...prev,
+                                      student: undefined,
+                                    }));
                                     setActiveSection(2);
                                   }}
                                   className="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-teal-950/60 transition flex items-center justify-between gap-2 cursor-pointer"
@@ -847,6 +946,12 @@ export default function AlumniForm({
                           </div>
                         )}
                       </div>
+                    )}
+                    {fieldErrors.student && !selectedStudent && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        {fieldErrors.student}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -925,12 +1030,27 @@ export default function AlumniForm({
                         <span className="text-rose-500">*</span>
                       </label>
                       <input
+                        ref={companyRef}
                         type="text"
                         value={currentCompany}
-                        onChange={(e) => setCurrentCompany(e.target.value)}
+                        onChange={(e) => {
+                          setCurrentCompany(e.target.value);
+                          if (e.target.value.trim()) {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              currentCompany: undefined,
+                            }));
+                          }
+                        }}
                         placeholder="যেমন: DBL Group / Square Textiles"
-                        className={inputClass}
+                        className={getFieldClass(fieldErrors.currentCompany)}
                       />
+                      {fieldErrors.currentCompany && (
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          {fieldErrors.currentCompany}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
@@ -938,12 +1058,27 @@ export default function AlumniForm({
                         <span className="text-rose-500">*</span>
                       </label>
                       <input
+                        ref={positionRef}
                         type="text"
                         value={currentPosition}
-                        onChange={(e) => setCurrentPosition(e.target.value)}
+                        onChange={(e) => {
+                          setCurrentPosition(e.target.value);
+                          if (e.target.value.trim()) {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              currentPosition: undefined,
+                            }));
+                          }
+                        }}
                         placeholder="যেমন: Asst. Production Officer"
-                        className={inputClass}
+                        className={getFieldClass(fieldErrors.currentPosition)}
                       />
+                      {fieldErrors.currentPosition && (
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          {fieldErrors.currentPosition}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -1304,15 +1439,30 @@ export default function AlumniForm({
                       ফোন নম্বর <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      ref={phoneRef}
                       type="tel"
                       inputMode="numeric"
                       pattern="[0-9+]*"
                       autoComplete="tel"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (e.target.value.replace(/[^\d]/g, "").length >= 8) {
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            phone: undefined,
+                          }));
+                        }
+                      }}
                       placeholder="01XXXXXXXXX"
-                      className={inputClass}
+                      className={getFieldClass(fieldErrors.phone)}
                     />
+                    {fieldErrors.phone && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        {fieldErrors.phone}
+                      </p>
+                    )}
                     <p className="mt-1.5 text-xs text-teal-800 dark:text-teal-200 bg-teal-50/70 dark:bg-teal-950/60 border border-teal-100 dark:border-teal-900 px-3 py-1.5 rounded-lg inline-flex items-start sm:items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 sm:mt-0" />
                       <span>
