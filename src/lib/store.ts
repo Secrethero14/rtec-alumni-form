@@ -2,7 +2,12 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Firestore, QueryDocumentSnapshot } from "firebase-admin/firestore";
-import type { DuplicateGroup, SubmissionInput, SubmissionRecord } from "@/types/alumni";
+import type {
+  DuplicateGroup,
+  EditHistoryEntry,
+  SubmissionInput,
+  SubmissionRecord,
+} from "@/types/alumni";
 
 const COLLECTION_NAME = "alumni_submissions";
 const LOCAL_STORE_PATH = path.join(process.cwd(), ".local-data", "submissions.json");
@@ -225,6 +230,16 @@ export async function updateSubmission(
   const existing = await getSubmissionById(id);
   if (!existing) return null;
 
+  const previousSnapshot: SubmissionInput = sanitizeInput(existing);
+  const historyEntry: EditHistoryEntry = {
+    editedAt: new Date().toISOString(),
+    previousData: previousSnapshot,
+  };
+  const nextHistory: EditHistoryEntry[] = [
+    historyEntry,
+    ...(Array.isArray(existing.editHistory) ? existing.editHistory : []),
+  ];
+
   const merged = sanitizeInput({
     ...existing,
     ...rawInput,
@@ -232,7 +247,8 @@ export async function updateSubmission(
   const updated: SubmissionRecord = {
     ...existing,
     ...merged,
-    updatedAt: new Date().toISOString(),
+    updatedAt: historyEntry.editedAt,
+    editHistory: nextHistory,
   };
 
   const db = await getFirestoreDb();

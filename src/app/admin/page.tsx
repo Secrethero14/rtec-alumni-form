@@ -13,18 +13,174 @@ import {
   Eye,
   FileSpreadsheet,
   HeartHandshake,
+  History,
   Lock,
   LogOut,
   Phone,
   RefreshCw,
   Search,
   ShieldAlert,
+  SlidersHorizontal,
   Trash2,
   X,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import batchesPayload from "@/data/batches.json";
 import type { DuplicateGroup, SubmissionRecord } from "@/types/alumni";
+
+interface ExportColumnDef {
+  key: string;
+  label: string;
+  width: number;
+  essential: boolean;
+  getValue: (r: SubmissionRecord, batchName: (id: string) => string) => string;
+}
+
+const EXPORT_COLUMNS: ExportColumnDef[] = [
+  {
+    key: "Dept_SL",
+    label: "Dept_SL (সিরিয়াল)",
+    width: 10,
+    essential: false,
+    getValue: (r) => r.roll || "",
+  },
+  {
+    key: "Exam_Roll_RegNo_ID",
+    label: "Exam_Roll_RegNo_ID",
+    width: 18,
+    essential: true,
+    getValue: (r) => r.studentId,
+  },
+  {
+    key: "Student_Name",
+    label: "Student_Name (নাম)",
+    width: 26,
+    essential: true,
+    getValue: (r) => r.name,
+  },
+  {
+    key: "Department",
+    label: "Department",
+    width: 22,
+    essential: true,
+    getValue: (r) => r.department,
+  },
+  {
+    key: "Department_BN",
+    label: "Department_BN",
+    width: 22,
+    essential: false,
+    getValue: (r) => r.departmentBn || "",
+  },
+  {
+    key: "Batch",
+    label: "Batch",
+    width: 20,
+    essential: true,
+    getValue: (r, batchName) => batchName(r.batchId),
+  },
+  {
+    key: "Session",
+    label: "Session",
+    width: 12,
+    essential: true,
+    getValue: (r) => r.session || "",
+  },
+  {
+    key: "Job_Title_Designation",
+    label: "Job_Title_Designation (পদবী)",
+    width: 24,
+    essential: true,
+    getValue: (r) => r.currentPosition,
+  },
+  {
+    key: "Company_Organization",
+    label: "Company_Organization (কোম্পানি)",
+    width: 26,
+    essential: true,
+    getValue: (r) => r.currentCompany,
+  },
+  {
+    key: "Previous_Companies",
+    label: "Previous_Companies (আগের কোম্পানি)",
+    width: 28,
+    essential: true,
+    getValue: (r) =>
+      r.previousCompanies
+        .map((p) => `${p.company}${p.position ? ` (${p.position})` : ""}`)
+        .join("; "),
+  },
+  {
+    key: "LinkedIn",
+    label: "LinkedIn",
+    width: 22,
+    essential: true,
+    getValue: (r) => r.linkedin || "",
+  },
+  {
+    key: "Blood_Group",
+    label: "Blood_Group",
+    width: 12,
+    essential: true,
+    getValue: (r) => r.bloodGroup,
+  },
+  {
+    key: "Phone",
+    label: "Phone (ফোন নম্বর)",
+    width: 15,
+    essential: true,
+    getValue: (r) => r.phone,
+  },
+  {
+    key: "Guideline_For_Juniors",
+    label: "Guideline_For_Juniors (গাইডলাইন)",
+    width: 34,
+    essential: true,
+    getValue: (r) => r.guidelineForJuniors || "",
+  },
+  {
+    key: "Factory_Review_Target",
+    label: "Factory_Review_Target",
+    width: 18,
+    essential: false,
+    getValue: (r) => r.factoryReview?.targetType || "",
+  },
+  {
+    key: "Factory_Review_Company",
+    label: "Factory_Review_Company",
+    width: 22,
+    essential: true,
+    getValue: (r) => r.factoryReview?.companyName || "",
+  },
+  {
+    key: "Factory_Review",
+    label: "Factory_Review (রিভিউ)",
+    width: 36,
+    essential: true,
+    getValue: (r) => r.factoryReview?.review || "",
+  },
+  {
+    key: "Edit_Count",
+    label: "Edit_Count (কতবার এডিট)",
+    width: 12,
+    essential: false,
+    getValue: (r) => String(r.editHistory?.length || 0),
+  },
+  {
+    key: "Submitted_At",
+    label: "Submitted_At (সাবমিট সময়)",
+    width: 22,
+    essential: false,
+    getValue: (r) => r.createdAt,
+  },
+  {
+    key: "Updated_At",
+    label: "Updated_At (আপডেট সময়)",
+    width: 22,
+    essential: false,
+    getValue: (r) => r.updatedAt,
+  },
+];
 
 export default function AdminPage() {
   const [passcode, setPasscode] = useState("");
@@ -48,6 +204,38 @@ export default function AdminPage() {
   const [selectedRecord, setSelectedRecord] = useState<SubmissionRecord | null>(
     null
   );
+
+  // Custom export modal state
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [exportScope, setExportScope] = useState<"all_tabs" | "filtered">(
+    "all_tabs"
+  );
+  const [selectedExportKeys, setSelectedExportKeys] = useState<string[]>(() =>
+    EXPORT_COLUMNS.map((c) => c.key)
+  );
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("rtec_admin_export_cols");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setSelectedExportKeys(parsed);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const updateSelectedExportKeys = (keys: string[]) => {
+    setSelectedExportKeys(keys);
+    try {
+      localStorage.setItem("rtec_admin_export_cols", JSON.stringify(keys));
+    } catch {
+      // ignore
+    }
+  };
 
   const formatDateTime = (iso: string) => {
     try {
@@ -190,87 +378,34 @@ export default function AdminPage() {
     });
   }, [records, batchFilter, deptFilter, search]);
 
-  const exportExcelWorkbook = async (onlyFiltered: boolean) => {
+  const activeExportCols = useMemo(
+    () => EXPORT_COLUMNS.filter((c) => selectedExportKeys.includes(c.key)),
+    [selectedExportKeys]
+  );
+
+  const runExcelExport = async () => {
+    if (activeExportCols.length === 0) return;
     const XLSX = await import("xlsx");
-    const mapRow = (r: SubmissionRecord) => ({
-      Dept_SL: r.roll || "",
-      Exam_Roll_RegNo_ID: r.studentId,
-      Student_Name: r.name,
-      Department: r.department,
-      Department_BN: r.departmentBn || "",
-      Batch: batchDisplayName(r.batchId),
-      Session: r.session || "",
-      Job_Title_Designation: r.currentPosition,
-      Company_Organization: r.currentCompany,
-      Previous_Companies: r.previousCompanies
-        .map((p) => `${p.company}${p.position ? ` (${p.position})` : ""}`)
-        .join("; "),
-      LinkedIn: r.linkedin || "",
-      Blood_Group: r.bloodGroup,
-      Phone: r.phone,
-      Guideline_For_Juniors: r.guidelineForJuniors || "",
-      Factory_Review_Target: r.factoryReview?.targetType || "",
-      Factory_Review_Company: r.factoryReview?.companyName || "",
-      Factory_Review: r.factoryReview?.review || "",
-      Submitted_At: r.createdAt,
-      Updated_At: r.updatedAt,
-    });
+    const mapRow = (r: SubmissionRecord) => {
+      const obj: Record<string, string> = {};
+      for (const col of activeExportCols) {
+        obj[col.key] = col.getValue(r, batchDisplayName);
+      }
+      return obj;
+    };
 
     const wb = XLSX.utils.book_new();
     const addSheet = (name: string, list: SubmissionRecord[]) => {
       const rows = list.map(mapRow);
-      const ws = XLSX.utils.json_to_sheet(
-        rows.length > 0
-          ? rows
-          : [
-              {
-                Dept_SL: "",
-                Exam_Roll_RegNo_ID: "",
-                Student_Name: "",
-                Department: "",
-                Department_BN: "",
-                Batch: "",
-                Session: "",
-                Job_Title_Designation: "",
-                Company_Organization: "",
-                Previous_Companies: "",
-                LinkedIn: "",
-                Blood_Group: "",
-                Phone: "",
-                Guideline_For_Juniors: "",
-                Factory_Review_Target: "",
-                Factory_Review_Company: "",
-                Factory_Review: "",
-                Submitted_At: "",
-                Updated_At: "",
-              },
-            ]
-      );
-      ws["!cols"] = [
-        { wch: 9 },
-        { wch: 18 },
-        { wch: 26 },
-        { wch: 22 },
-        { wch: 22 },
-        { wch: 20 },
-        { wch: 12 },
-        { wch: 24 },
-        { wch: 26 },
-        { wch: 28 },
-        { wch: 20 },
-        { wch: 12 },
-        { wch: 15 },
-        { wch: 34 },
-        { wch: 18 },
-        { wch: 22 },
-        { wch: 36 },
-        { wch: 22 },
-        { wch: 22 },
-      ];
+      const emptyRow: Record<string, string> = {};
+      for (const col of activeExportCols) emptyRow[col.key] = "";
+
+      const ws = XLSX.utils.json_to_sheet(rows.length > 0 ? rows : [emptyRow]);
+      ws["!cols"] = activeExportCols.map((c) => ({ wch: c.width }));
       XLSX.utils.book_append_sheet(wb, ws, name);
     };
 
-    if (onlyFiltered) {
+    if (exportScope === "filtered") {
       const sheetName =
         batchFilter !== "all" ? `Batch ${batchFilter}` : "Filtered";
       addSheet(sheetName, filteredRecords);
@@ -278,6 +413,7 @@ export default function AdminPage() {
         wb,
         `rtec-filtered-${batchFilter}-${new Date().toISOString().slice(0, 10)}.xlsx`
       );
+      setShowExportModal(false);
       return;
     }
 
@@ -299,56 +435,19 @@ export default function AdminPage() {
       wb,
       `rtec-alumni-responses-${new Date().toISOString().slice(0, 10)}.xlsx`
     );
+    setShowExportModal(false);
   };
 
-  const handleExportCsv = () => {
-    const headers = [
-      "Dept_SL",
-      "Exam_Roll_RegNo_ID",
-      "Student_Name",
-      "Department",
-      "Department_BN",
-      "Batch",
-      "Session",
-      "Job_Title_Designation",
-      "Company_Organization",
-      "Previous_Companies",
-      "LinkedIn",
-      "Blood_Group",
-      "Phone",
-      "Guideline_For_Juniors",
-      "Factory_Review_Target",
-      "Factory_Review_Company",
-      "Factory_Review",
-      "Submitted_At",
-    ];
+  const runCsvExport = () => {
+    if (activeExportCols.length === 0) return;
+    const headers = activeExportCols.map((c) => c.key);
     const escape = (val: string) =>
       `"${String(val || "").replace(/"/g, '""')}"`;
+    const list = exportScope === "filtered" ? filteredRecords : records;
 
-    const rows = filteredRecords.map((r) =>
-      [
-        r.roll || "",
-        r.studentId,
-        r.name,
-        r.department,
-        r.departmentBn || "",
-        batchDisplayName(r.batchId),
-        r.session || "",
-        r.currentPosition,
-        r.currentCompany,
-        r.previousCompanies
-          .map((p) => `${p.company}${p.position ? ` (${p.position})` : ""}`)
-          .join("; "),
-        r.linkedin || "",
-        r.bloodGroup,
-        r.phone,
-        r.guidelineForJuniors || "",
-        r.factoryReview?.targetType || "",
-        r.factoryReview?.companyName || "",
-        r.factoryReview?.review || "",
-        r.createdAt,
-      ]
-        .map(escape)
+    const rows = list.map((r) =>
+      activeExportCols
+        .map((c) => escape(c.getValue(r, batchDisplayName)))
         .join(",")
     );
 
@@ -360,10 +459,15 @@ export default function AdminPage() {
     link.download = `rtec-alumni-export-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
+    setShowExportModal(false);
   };
 
   const uniqueStudentCount = useMemo(() => {
     return new Set(records.map((r) => `${r.batchId}::${r.studentId}`)).size;
+  }, [records]);
+
+  const editedCount = useMemo(() => {
+    return records.filter((r) => (r.editHistory?.length || 0) > 0).length;
   }, [records]);
 
   const batchLabel = (batchId: string) =>
@@ -381,7 +485,7 @@ export default function AdminPage() {
             onSubmit={handleLogin}
             className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8"
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
               <Lock className="w-6 h-6" />
             </div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-1">
@@ -402,12 +506,12 @@ export default function AdminPage() {
               onChange={(e) => setPassInput(e.target.value)}
               placeholder="অ্যাডমিন পাসওয়ার্ড..."
               autoFocus
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-base sm:text-sm mb-4 focus:border-teal-600 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-base sm:text-sm mb-4 focus:border-teal-600 focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !passInput.trim()}
-              className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-sm font-semibold transition cursor-pointer"
+              className="w-full py-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-sm font-semibold transition cursor-pointer"
             >
               {loading ? "যাচাই হচ্ছে..." : "প্রবেশ করুন"}
             </button>
@@ -436,7 +540,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleLogout}
                 title="লগআউট"
-                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -445,7 +549,7 @@ export default function AdminPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
                 storageMode === "firebase"
                   ? "bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
                   : storageMode === "unconfigured"
@@ -461,7 +565,7 @@ export default function AdminPage() {
                 : "Local Dev Storage"}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
                 sheetSyncEnabled
                   ? "bg-teal-50 dark:bg-teal-950 border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300"
                   : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
@@ -475,26 +579,21 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={() => fetchAdminData(passcode)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               রিফ্রেশ
             </button>
             <button
               type="button"
-              onClick={() => exportExcelWorkbook(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
+              onClick={() => {
+                setExportScope("all_tabs");
+                setShowExportModal(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
-              সব ব্যাচ Excel (.xlsx)
-            </button>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              CSV
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              কাস্টম এক্সপোর্ট (Excel / CSV)
             </button>
             <div className="hidden lg:flex items-center gap-1.5">
               <ThemeToggle />
@@ -502,7 +601,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleLogout}
                 title="লক করুন"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 লক
@@ -514,7 +613,7 @@ export default function AdminPage() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
         {storageMode === "unconfigured" && (
-          <div className="mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100 text-xs sm:text-sm flex items-start gap-3">
+          <div className="mb-5 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100 text-xs sm:text-sm flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold mb-1">
@@ -533,7 +632,7 @@ export default function AdminPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               মোট সাবমিশন
             </p>
@@ -541,16 +640,19 @@ export default function AdminPage() {
               {records.length}
             </p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              ইউনিক শিক্ষার্থী
+              ইউনিক / এডিটেড
             </p>
             <p className="text-2xl font-bold text-teal-700 dark:text-teal-400 mt-1">
-              {uniqueStudentCount}
+              {uniqueStudentCount}{" "}
+              <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                ({editedCount} এডিটেড)
+              </span>
             </p>
           </div>
           <div
-            className={`rounded-2xl border p-4 ${
+            className={`rounded-xl border p-4 ${
               duplicates.length > 0
                 ? "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800"
                 : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
@@ -563,7 +665,7 @@ export default function AdminPage() {
               {duplicates.length}
             </p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               ব্যাচ ১ / ২ / ৩
             </p>
@@ -580,7 +682,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("duplicates")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
               activeTab === "duplicates"
                 ? "bg-amber-600 text-white"
                 : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -592,7 +694,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("all")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
               activeTab === "all"
                 ? "bg-teal-700 text-white"
                 : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -611,7 +713,7 @@ export default function AdminPage() {
             {activeTab === "duplicates" && (
               <div className="space-y-5">
                 {duplicates.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center">
+                  <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" />
                     <p className="font-bold text-slate-900 dark:text-slate-100">
                       কোনো ডুপ্লিকেট এন্ট্রি নেই
@@ -651,17 +753,20 @@ export default function AdminPage() {
                         {group.records.map((rec, idx) => (
                           <div
                             key={rec.id}
-                            className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 p-4 flex flex-col justify-between gap-3"
+                            className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 p-4 flex flex-col justify-between gap-3"
                           >
                             <div className="space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-bold">
                                   এন্ট্রি #{idx + 1}
+                                  {(rec.editHistory?.length || 0) > 0 && (
+                                    <span className="ml-2 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900 text-amber-800 dark:text-amber-200 text-[10px]">
+                                      এডিটেড ({rec.editHistory?.length})
+                                    </span>
+                                  )}
                                 </span>
                                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                                  {new Date(rec.createdAt).toLocaleString(
-                                    "bn-BD"
-                                  )}
+                                  {formatDateTime(rec.createdAt)}
                                 </span>
                               </div>
                               <p>
@@ -707,6 +812,13 @@ export default function AdminPage() {
                               >
                                 এটি সঠিক — বাকিগুলো মুছুন
                               </button>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedRecord(rec)}
+                                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                              >
+                                বিস্তারিত
+                              </button>
                               <Link
                                 href={`/edit/${rec.id}?token=${rec.editToken}`}
                                 className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
@@ -734,7 +846,7 @@ export default function AdminPage() {
 
             {activeTab === "all" && (
               <div>
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="relative">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
@@ -742,13 +854,13 @@ export default function AdminPage() {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="নাম, আইডি, ফোন বা কোম্পানি..."
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-9 pr-3 py-2 text-base sm:text-sm focus:border-teal-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-9 pr-3 py-2 text-base sm:text-sm focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                   <select
                     value={batchFilter}
                     onChange={(e) => setBatchFilter(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
+                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
                   >
                     <option value="all">সকল ব্যাচ</option>
                     {batchesPayload.batches.map((b) => (
@@ -760,7 +872,7 @@ export default function AdminPage() {
                   <select
                     value={deptFilter}
                     onChange={(e) => setDeptFilter(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
+                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-base sm:text-sm"
                   >
                     <option value="all">সকল ডিপার্টমেন্ট</option>
                     {allDepartments.map((d) => (
@@ -771,11 +883,14 @@ export default function AdminPage() {
                   </select>
                   <button
                     type="button"
-                    onClick={() => exportExcelWorkbook(true)}
-                    className="px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    onClick={() => {
+                      setExportScope("filtered");
+                      setShowExportModal(true);
+                    }}
+                    className="px-3.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <FileSpreadsheet className="w-4 h-4" />
-                    ফিল্টারকৃত Excel (.xlsx)
+                    <SlidersHorizontal className="w-4 h-4" />
+                    ফিল্টারকৃত এক্সপোর্ট ({filteredRecords.length})
                   </button>
                 </div>
 
@@ -793,7 +908,7 @@ export default function AdminPage() {
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
+                            <span className="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
                               {batchLabel(rec.batchId)}
                             </span>
                             <span className="font-bold text-slate-900 dark:text-slate-100">
@@ -802,6 +917,12 @@ export default function AdminPage() {
                             <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                               {rec.studentId}
                             </span>
+                            {(rec.editHistory?.length || 0) > 0 && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-[11px] font-bold">
+                                <History className="w-3 h-3" />
+                                এডিটেড ({rec.editHistory?.length} বার)
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs text-slate-600 dark:text-slate-300">
                             {rec.department} •{" "}
@@ -834,14 +955,14 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedRecord(rec)}
-                            className="px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900 inline-flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900 inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             বিস্তারিত
                           </button>
                           <Link
                             href={`/edit/${rec.id}?token=${rec.editToken}`}
-                            className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             এডিট
@@ -850,7 +971,7 @@ export default function AdminPage() {
                             type="button"
                             disabled={busyId === rec.id}
                             onClick={() => handleDeleteRecord(rec.id)}
-                            className="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             মুছুন
@@ -866,7 +987,7 @@ export default function AdminPage() {
         )}
       </main>
 
-      {/* Submission Full Detail Modal */}
+      {/* Submission Full Detail + Edit History Modal */}
       {selectedRecord && (
         <div
           onClick={() => setSelectedRecord(null)}
@@ -879,15 +1000,16 @@ export default function AdminPage() {
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
+                  <span className="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold">
                     {batchLabel(selectedRecord.batchId)}
                   </span>
                   <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     {selectedRecord.studentId}
                   </span>
-                  {selectedRecord.roll && (
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      • সিরিয়াল: {selectedRecord.roll}
+                  {(selectedRecord.editHistory?.length || 0) > 0 && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                      <History className="w-3 h-3" />
+                      এডিটেড ({selectedRecord.editHistory?.length} বার)
                     </span>
                   )}
                 </div>
@@ -896,7 +1018,9 @@ export default function AdminPage() {
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                   {selectedRecord.department}
-                  {selectedRecord.session ? ` • সেশন: ${selectedRecord.session}` : ""}
+                  {selectedRecord.session
+                    ? ` • সেশন: ${selectedRecord.session}`
+                    : ""}
                 </p>
               </div>
               <button
@@ -913,7 +1037,7 @@ export default function AdminPage() {
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                  <strong>সাবমিট:</strong>{" "}
+                  <strong>প্রথম সাবমিট:</strong>{" "}
                   {formatDateTime(selectedRecord.createdAt)}
                 </span>
                 {selectedRecord.updatedAt &&
@@ -975,7 +1099,7 @@ export default function AdminPage() {
                         className="text-slate-800 dark:text-slate-200"
                       >
                         <strong>{p.company}</strong>
-                        {p.position ? ` — ${p.position}` : ""}
+                        {p.position ? `, ${p.position}` : ""}
                         {p.duration ? ` (${p.duration})` : ""}
                       </li>
                     ))}
@@ -1058,6 +1182,75 @@ export default function AdminPage() {
                   </p>
                 )}
               </div>
+
+              {/* Admin-Only Edit History */}
+              {selectedRecord.editHistory &&
+                selectedRecord.editHistory.length > 0 && (
+                  <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                    <p className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-3 flex items-center gap-1.5">
+                      <History className="w-4 h-4" />
+                      এডিট হিস্ট্রি (আগে যা লেখা ছিল) — কেবল অ্যাডমিন দেখতে
+                      পাবেন
+                    </p>
+                    <div className="space-y-3">
+                      {selectedRecord.editHistory.map((h, i) => (
+                        <div
+                          key={`${h.editedAt}-${i}`}
+                          className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-amber-900 text-xs space-y-1 text-slate-700 dark:text-slate-300"
+                        >
+                          <p className="font-bold text-amber-800 dark:text-amber-300">
+                            পূর্বের ভার্সন #{selectedRecord.editHistory!.length - i}{" "}
+                            • এডিট হয়েছে: {formatDateTime(h.editedAt)}
+                          </p>
+                          <p>
+                            <strong>পরিচয়:</strong> {h.previousData.name} (
+                            {h.previousData.studentId},{" "}
+                            {h.previousData.department})
+                          </p>
+                          <p>
+                            <strong>কর্মস্থল:</strong>{" "}
+                            {h.previousData.currentCompany} (
+                            {h.previousData.currentPosition})
+                          </p>
+                          <p>
+                            <strong>ফোন ও ব্লাড:</strong> {h.previousData.phone}{" "}
+                            • {h.previousData.bloodGroup}
+                          </p>
+                          {h.previousData.previousCompanies?.length > 0 && (
+                            <p>
+                              <strong>আগের কোম্পানি:</strong>{" "}
+                              {h.previousData.previousCompanies
+                                .map(
+                                  (p) =>
+                                    `${p.company}${p.position ? ` (${p.position})` : ""}`
+                                )
+                                .join("; ")}
+                            </p>
+                          )}
+                          {h.previousData.linkedin && (
+                            <p>
+                              <strong>LinkedIn:</strong>{" "}
+                              {h.previousData.linkedin}
+                            </p>
+                          )}
+                          {h.previousData.guidelineForJuniors && (
+                            <p>
+                              <strong>গাইডলাইন:</strong>{" "}
+                              {h.previousData.guidelineForJuniors}
+                            </p>
+                          )}
+                          {h.previousData.factoryReview && (
+                            <p>
+                              <strong>ফ্যাক্টরি রিভিউ:</strong>{" "}
+                              {h.previousData.factoryReview.companyName}:{" "}
+                              {h.previousData.factoryReview.review}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
             </div>
 
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
@@ -1090,6 +1283,165 @@ export default function AdminPage() {
               >
                 বন্ধ করুন
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Export Column Picker Modal */}
+      {showExportModal && (
+        <div
+          onClick={() => setShowExportModal(false)}
+          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  কাস্টম এক্সপোর্ট (কলাম বেছে নিন)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  অপ্রয়োজনীয় কলামগুলো বাদ দিয়ে শুধু আপনার দরকারি কলামগুলো
+                  এক্সপোর্ট করুন
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowExportModal(false)}
+                className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="py-4 space-y-4">
+              {/* Scope */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setExportScope("all_tabs")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    exportScope === "all_tabs"
+                      ? "bg-teal-700 border-teal-700 text-white"
+                      : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                  }`}
+                >
+                  সব ব্যাচ ({records.length}টি এন্ট্রি, ৪টি ট্যাব)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExportScope("filtered")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    exportScope === "filtered"
+                      ? "bg-teal-700 border-teal-700 text-white"
+                      : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                  }`}
+                >
+                  ফিল্টারকৃত ({filteredRecords.length}টি এন্ট্রি)
+                </button>
+              </div>
+
+              {/* Presets */}
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">
+                  দ্রুত সিলেক্ট:
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSelectedExportKeys(EXPORT_COLUMNS.map((c) => c.key))
+                  }
+                  className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                >
+                  সব কলাম ({EXPORT_COLUMNS.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSelectedExportKeys(
+                      EXPORT_COLUMNS.filter((c) => c.essential).map(
+                        (c) => c.key
+                      )
+                    )
+                  }
+                  className="px-2.5 py-1 rounded bg-teal-50 dark:bg-teal-950 hover:bg-teal-100 dark:hover:bg-teal-900 text-teal-800 dark:text-teal-300 font-semibold cursor-pointer"
+                >
+                  শুধু মেইন ওয়েবসাইটের দরকারি (
+                  {EXPORT_COLUMNS.filter((c) => c.essential).length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateSelectedExportKeys([])}
+                  className="px-2.5 py-1 rounded bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-medium cursor-pointer"
+                >
+                  সব বাদ দিন
+                </button>
+              </div>
+
+              {/* Checkboxes */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto p-2 rounded-lg border border-slate-200 dark:border-slate-800">
+                {EXPORT_COLUMNS.map((col) => {
+                  const checked = selectedExportKeys.includes(col.key);
+                  return (
+                    <label
+                      key={col.key}
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs cursor-pointer border transition ${
+                        checked
+                          ? "bg-teal-50/70 dark:bg-teal-950/40 border-teal-200 dark:border-teal-800 text-slate-900 dark:text-slate-100 font-semibold"
+                          : "border-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            updateSelectedExportKeys([
+                              ...selectedExportKeys,
+                              col.key,
+                            ]);
+                          } else {
+                            updateSelectedExportKeys(
+                              selectedExportKeys.filter((k) => k !== col.key)
+                            );
+                          }
+                        }}
+                        className="accent-teal-700 w-4 h-4 shrink-0"
+                      />
+                      <span className="truncate">{col.label}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                {activeExportCols.length}টি কলাম সিলেক্টেড
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={activeExportCols.length === 0}
+                  onClick={runExcelExport}
+                  className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-4 h-4" />
+                  Excel (.xlsx) ডাউনলোড
+                </button>
+                <button
+                  type="button"
+                  disabled={activeExportCols.length === 0}
+                  onClick={runCsvExport}
+                  className="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  CSV ডাউনলোড
+                </button>
+              </div>
             </div>
           </div>
         </div>

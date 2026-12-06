@@ -47,6 +47,13 @@ export async function GET(
       );
     }
 
+    const isAdmin =
+      (req.headers.get("x-admin-passcode")?.trim() || "") === getAdminPasscode();
+    if (!isAdmin) {
+      const { editHistory: _hiddenHistory, ...safeRecord } = record;
+      return NextResponse.json({ record: safeRecord });
+    }
+
     return NextResponse.json({ record });
   } catch (err) {
     console.error("GET /api/submissions/[id] error:", err);
@@ -85,6 +92,12 @@ export async function PATCH(
     const updated = await updateSubmission(id, body);
     if (updated) {
       await syncToGoogleSheet("update", updated);
+    }
+    const isAdmin =
+      (req.headers.get("x-admin-passcode")?.trim() || "") === getAdminPasscode();
+    if (updated && !isAdmin) {
+      const { editHistory: _hiddenHistory, ...safeUpdated } = updated;
+      return NextResponse.json({ record: safeUpdated });
     }
     return NextResponse.json({ record: updated });
   } catch (err) {

@@ -47,11 +47,17 @@ export interface SubmissionInput {
   bloodGroup: string;
 }
 
+export interface EditHistoryEntry {
+  editedAt: string;
+  previousData: SubmissionInput;
+}
+
 export interface SubmissionRecord extends SubmissionInput {
   id: string;
   editToken: string;
   createdAt: string;
   updatedAt: string;
+  editHistory?: EditHistoryEntry[];
 }
 
 export interface PublicAlumniRecord {
