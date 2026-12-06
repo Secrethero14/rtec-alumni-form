@@ -144,6 +144,14 @@ export default function AlumniForm({
     currentPosition?: string;
     phone?: string;
   }>({});
+  const [activeSubmission, setActiveSubmission] = useState<{
+    id: string;
+    editToken: string;
+  } | null>(
+    mode === "edit" && initialRecord && editToken
+      ? { id: initialRecord.id, editToken }
+      : null
+  );
   const [submittedResult, setSubmittedResult] = useState<{
     id: string;
     editToken: string;
@@ -402,11 +410,14 @@ export default function AlumniForm({
         bloodGroup,
       };
 
-      if (mode === "edit" && initialRecord && editToken) {
-        const res = await fetch(`/api/submissions/${initialRecord.id}`, {
+      if (activeSubmission) {
+        const res = await fetch(`/api/submissions/${activeSubmission.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, editToken }),
+          body: JSON.stringify({
+            ...payload,
+            editToken: activeSubmission.editToken,
+          }),
         });
         const data = await res.json();
         if (!res.ok) {
@@ -416,8 +427,8 @@ export default function AlumniForm({
           localStorage.setItem(
             `rtec_submission_batch_${batch.batchId}`,
             JSON.stringify({
-              id: initialRecord.id,
-              editToken,
+              id: activeSubmission.id,
+              editToken: activeSubmission.editToken,
               name: selectedStudent.name,
               batchId: batch.batchId,
             })
@@ -426,8 +437,8 @@ export default function AlumniForm({
           // ignore
         }
         setSubmittedResult({
-          id: initialRecord.id,
-          editToken,
+          id: activeSubmission.id,
+          editToken: activeSubmission.editToken,
           hasDuplicate: false,
         });
       } else {
@@ -453,6 +464,7 @@ export default function AlumniForm({
         } catch {
           // ignore
         }
+        setActiveSubmission({ id: data.id, editToken: data.editToken });
         setSubmittedResult({
           id: data.id,
           editToken: data.editToken,
@@ -545,15 +557,17 @@ export default function AlumniForm({
               এডিট করতে পারবেন।
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
-              <Link
-                href={`/edit/${submittedResult.id}?token=${submittedResult.editToken}`}
-                prefetch={true}
-                onClick={() => setNavigatingToEdit(true)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 active:scale-[0.99] transition"
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmittedResult(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 active:scale-[0.99] transition cursor-pointer"
               >
                 <Edit3 className="w-4 h-4" />
-                {navigatingToEdit ? "খুলছে..." : "তথ্য এডিট করুন"}
-              </Link>
+                তথ্য এডিট করুন
+              </button>
               <button
                 type="button"
                 onClick={handleCopyEditLink}
@@ -603,7 +617,7 @@ export default function AlumniForm({
       <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6">
         <div className="mb-5">
           <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">
-            {mode === "edit"
+            {activeSubmission
               ? "জমা দেওয়া তথ্য এডিট করুন"
               : `RTEC অ্যালামনাই ফর্ম (${batch.label})`}
           </h1>
@@ -1449,7 +1463,7 @@ export default function AlumniForm({
                   >
                     {submitting
                       ? "জমা হচ্ছে..."
-                      : mode === "edit"
+                      : activeSubmission
                       ? "তথ্য আপডেট করুন"
                       : "ফর্ম সাবমিট করুন"}
                     {!submitting && <Check className="w-5 h-5" />}
